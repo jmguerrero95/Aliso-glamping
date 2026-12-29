@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALISO — Refugio de Bosque &amp; Hotel Boutique</title>
+  <meta name="description" content="Cuatro refugios independientes de arquitectura en madera y vidrio en medio de 28 hectáreas de bosque de niebla. Cocina de huerta, sauna de cedro y cielo despejado.">
+  <meta name="theme-color" content="#18211B">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALISO — Refugio de Bosque &amp; Hotel Boutique">
+  <meta property="og:description" content="Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Solo catorce camas en toda la reserva.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/modals.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Resort",
+    "name": "ALISO Refugio de Bosque",
+    "description": "Hotel boutique y glamping de baja densidad en 28 hectáreas de bosque de niebla.",
+    "priceRange": "$$$",
+    "checkinTime": "15:00",
+    "checkoutTime": "12:00",
+    "telephone": "+57 314 555 0194",
+    "email": "estadias@refugioaliso.com",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 6.195,
+      "longitude": -75.3883
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Vereda Piedra Alta, Km 6.4",
+      "addressLocality": "Reserva de Niebla",
+      "addressCountry": "CO"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header fijo adaptativo -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="ALISO Inicio">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="3" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/>
+          <path d="M10.5 32.5L22 11L33.5 32.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M15.5 27.5H28.5" stroke="#C59B5F" stroke-width="1.25" stroke-linecap="square"/>
+          <path d="M22 17.5V32.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M22 23C20.2 21.8 18.8 22.1 18 22.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+          <path d="M22 21.2C23.8 20 25.1 20.3 25.9 21" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">ALISO</span>
+          <span class="brand-sub" id="brandSubHeader">Refugio de Bosque</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#refugios" data-i18n="navStays">Refugios</a>
+        <a href="#mapa" data-i18n="navMap">La Finca</a>
+        <a href="#experiencias" data-i18n="navExperiences">Experiencias</a>
+        <a href="#mesa" data-i18n="navTable">La Mesa</a>
+        <a href="#galeria" data-i18n="navGallery">Galería</a>
+        <a href="#bonos" data-i18n="navGifts">Bonos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="weather-chip" data-open-weather aria-label="Clima y guía de equipaje">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+          <span class="tabular" id="headerTemp">15°C</span>
+        </button>
+
+        <div class="util-group">
+          <label for="currencySelect" class="sr-only">Moneda</label>
+          <select id="currencySelect" class="util-select" aria-label="Moneda">
+            <option value="USD">USD</option>
+            <option value="COP">COP</option>
+            <option value="EUR">EUR</option>
+          </select>
+
+          <div class="lang-toggle" role="group" aria-label="Idioma">
+            <button type="button" data-lang="es" class="is-active">ES</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn header-cta" data-open-booking data-i18n="navReserve">Reservar</button>
+
+        <button type="button" class="menu-btn" id="openMobileMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h11"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-top">
+      <span class="brand-name" style="letter-spacing:0.24em;font-family:var(--font-serif);font-size:1.35rem;">ALISO</span>
+      <button type="button" class="drawer-close" id="closeMobileMenu" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav-list" aria-label="Navegación móvil">
+      <a href="#refugios"><span data-i18n="navStays">Refugios</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">02</span></a>
+      <a href="#mapa"><span data-i18n="navMap">La Finca</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">03</span></a>
+      <a href="#experiencias"><span data-i18n="navExperiences">Experiencias</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">05</span></a>
+      <a href="#mesa"><span data-i18n="navTable">La Mesa</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">06</span></a>
+      <a href="#galeria"><span data-i18n="navGallery">Galería</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">07</span></a>
+      <a href="#bonos"><span data-i18n="navGifts">Bonos</span><span class="tabular" style="font-size:0.78rem;opacity:0.5;">08</span></a>
+    </nav>
+
+    <div>
+      <div class="mobile-drawer-utils">
+        <select id="currencySelectMobile" class="util-select" aria-label="Moneda">
+          <option value="USD">USD</option>
+          <option value="COP">COP</option>
+          <option value="EUR">EUR</option>
+        </select>
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" class="is-active">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="weather-chip" data-open-weather>
+          <span class="tabular">15°C</span> · <span data-i18n="navWeather">Clima</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn--clay btn--block" data-open-booking data-i18n="navReserve">Reservar</button>
+    </div>
+  </div>
+
+  <main id="inicio">
+
+    <!-- 1. HERO FULL-BLEED -->
+    <section class="hero">
+      <div class="hero-media">
+        <img id="heroBgImage" src="https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&fit=crop&w=1800&q=82" alt="Cabaña de madera rodeada por bosque de montaña entre la niebla matutina" loading="eager" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow" data-i18n="heroEyebrow">Vereda Piedra Alta · 2.420 m s.n.m. · 28 hectáreas</p>
+        <h1 class="hero-title">
+          <span data-i18n="heroTitleLine1">Cuatro refugios</span><br>
+          <span data-i18n="heroTitleLine2">entre la niebla</span><br>
+          <em data-i18n="heroTitleEm">y el silencio.</em>
+        </h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Solo catorce camas en toda la reserva.</p>
+
+        <!-- Barra rápida de disponibilidad -->
+        <form class="quick-book" id="quickBookForm" novalidate>
+          <div class="qb-field">
+            <label for="qbCheckIn" data-i18n="qbCheckIn">Llegada</label>
+            <input type="date" id="qbCheckIn" required>
+          </div>
+          <div class="qb-field">
+            <label for="qbCheckOut" data-i18n="qbCheckOut">Salida</label>
+            <input type="date" id="qbCheckOut" required>
+          </div>
+          <div class="qb-field">
+            <label for="qbGuests" data-i18n="qbGuests">Huéspedes</label>
+            <select id="qbGuests">
+              <option value="1" data-i18n="qbGuestOpt1">1 huésped</option>
+              <option value="2" selected data-i18n="qbGuestOpt2">2 huéspedes</option>
+              <option value="3" data-i18n="qbGuestOpt3">3 huéspedes</option>
+              <option value="4" data-i18n="qbGuestOpt4">4 huéspedes</option>
+            </select>
+          </div>
+          <div class="qb-field">
+            <label for="qbStay" data-i18n="qbStay">Refugio</label>
+            <select id="qbStay">
+              <option value="domo-niebla">Domo Niebla</option>
+              <option value="pabellon-cedro">Pabellón Cedro</option>
+              <option value="refugio-aliso">Refugio Aliso</option>
+              <option value="casa-del-mirador">Casa del Mirador</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary qb-submit" data-i18n="qbSubmit">Ver disponibilidad</button>
+        </form>
+
+        <div class="hero-meta-row">
+          <a href="#el-lugar" class="scroll-cue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6"/>
+            </svg>
+            <span data-i18n="heroScrollCue">Recorrer la finca</span>
+          </a>
+          <span class="hero-coords" id="heroCoords">06°11′42″N · 75°23′18″W</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EL LUGAR / FILOSOFÍA -->
+    <section class="section" id="el-lugar">
+      <div class="container">
+        <div class="philosophy-grid">
+          <div class="philosophy-copy reveal">
+            <span class="eyebrow" data-i18n="philLabel">01 · El Lugar</span>
+            <h2 data-i18n="philTitle">Arquitectura que cede protagonismo al bosque.</h2>
+            <p data-i18n="philP1">ALISO nació sobre una antigua finca lechera que decidimos dejar descansar. En lugar de abrir carreteras o nivelar la ladera, levantamos cuatro estructuras aisladas sobre pilotes para que la lluvia, el musgo y el viento siguieran cruzando sin obstáculos.</p>
+            <p data-i18n="philP2">No hay televisores en las habitaciones, ni horarios rígidos para el desayuno, ni altavoces en las áreas comunes. Solo leña seca cortada a tiempo, lencería gruesa de lino, agua de nacimiento y una mesa pequeña que cambia con la cosecha de cada martes.</p>
+            <button type="button" class="text-link" data-open-legal="sustainability">
+              <span data-i18n="philLink">Leer nuestra carta de conservación</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="philosophy-visual reveal">
+            <figure class="phil-main-fig">
+              <img src="https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&fit=crop&w=1200&q=80" alt="Bosque de pinos altoandino envuelto en niebla matinal" loading="lazy">
+              <figcaption data-i18n="philImgCaption">Ladera oriental · 07:10 AM</figcaption>
+            </figure>
+            <figure class="phil-float-fig">
+              <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=900&q=80" alt="Taza de café filtrado sobre mesa rústica de madera" loading="lazy">
+              <figcaption data-i18n="philFloatCaption">Tueste medio de altura en casa</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="metrics-strip reveal">
+          <div class="metric-item">
+            <div class="metric-val tabular" data-i18n="metric1Val">28 ha</div>
+            <div class="metric-lbl" data-i18n="metric1Lbl">Bosque de niebla protegido</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val tabular" data-i18n="metric2Val">04</div>
+            <div class="metric-lbl" data-i18n="metric2Lbl">Refugios independientes</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val tabular" data-i18n="metric3Val">2.420 m</div>
+            <div class="metric-lbl" data-i18n="metric3Lbl">Altitud sobre el nivel del mar</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-val tabular" data-i18n="metric4Val">94%</div>
+            <div class="metric-lbl" data-i18n="metric4Lbl">Insumos de fincas vecinas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REFUGIOS & SUITES -->
+    <section class="section section--sand" id="refugios">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="staysLabel">02 · Refugios &amp; Suites</span>
+          <h2 data-i18n="staysTitle">Espacios pensados para quedarse quieto.</h2>
+          <p data-i18n="staysSubtitle">Tarifas dinámicas con desayuno de montaña incluido. Ajuste la moneda o explore la galería de cada estructura.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar refugios" id="roomFilterTabs">
+            <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="filterAll">Todos</button>
+            <button type="button" class="filter-tab" data-filter="domo" data-i18n="filterDome">Domo</button>
+            <button type="button" class="filter-tab" data-filter="vidrio" data-i18n="filterGlass">Pabellón</button>
+            <button type="button" class="filter-tab" data-filter="cabana" data-i18n="filterCabin">Cabaña</button>
+            <button type="button" class="filter-tab" data-filter="villa" data-i18n="filterVilla">Residencia</button>
+          </div>
+
+          <label class="pet-toggle">
+            <input type="checkbox" id="petOnlyToggle">
+            <span data-i18n="filterPets">Solo pet-friendly</span>
+          </label>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. MAPA TOPOGRÁFICO INTERACTIVO -->
+    <section class="section" id="mapa">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="mapLabel">03 · Topografía de la Finca</span>
+          <h2 data-i18n="mapTitle">28 hectáreas en detalle.</h2>
+          <p data-i18n="mapSubtitle">Seleccione cualquier punto del mapa para consultar distancias a pie desde Casa Madre, altitud y fotografías del sector.</p>
+        </div>
+
+        <div class="map-layout reveal">
+          <div>
+            <div class="map-frame">
+              <svg class="estate-svg" viewBox="0 0 880 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa topográfico interactivo de la finca ALISO">
+                <defs>
+                  <pattern id="forestDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="4" cy="6" r="1.4" fill="#3A4F3E" fill-opacity="0.22"/>
+                    <circle cx="15" cy="14" r="1.1" fill="#3A4F3E" fill-opacity="0.16"/>
+                  </pattern>
+                </defs>
+
+                <rect width="880" height="500" fill="#EAE2D3"/>
+                <rect width="880" height="500" fill="url(#forestDots)"/>
+
+                <!-- Curvas de nivel topográficas -->
+                <g fill="none" stroke="#8C806D" stroke-width="0.9" stroke-opacity="0.45">
+                  <path d="M-30 430 C 120 390, 220 450, 380 395 C 530 345, 680 385, 910 325"/>
+                  <path d="M-30 365 C 150 320, 260 375, 420 320 C 570 270, 710 305, 910 240"/>
+                  <path d="M-30 290 C 130 245, 250 285, 415 230 C 565 180, 725 225, 910 155"/>
+                  <path d="M-30 205 C 145 160, 275 190, 465 130 C 625 80, 735 125, 910 65"/>
+                  <path d="M120 -20 C 200 70, 310 95, 490 55 C 630 25, 760 55, 840 -15"/>
+                  <path d="M590 120 C 660 85, 745 100, 785 155 C 825 210, 760 250, 695 225 C 620 195, 555 150, 590 120Z" stroke-opacity="0.6"/>
+                  <path d="M625 135 C 675 112, 725 122, 748 158 C 770 190, 730 212, 688 195 C 640 175, 602 152, 625 135Z" stroke-opacity="0.6"/>
+                </g>
+
+                <!-- Manchas de bosque nativo -->
+                <g fill="#3A4F3E" fill-opacity="0.14">
+                  <ellipse cx="145" cy="140" rx="95" ry="62"/>
+                  <ellipse cx="305" cy="115" rx="75" ry="44"/>
+                  <ellipse cx="155" cy="340" rx="85" ry="52"/>
+                  <ellipse cx="760" cy="395" rx="95" ry="56"/>
+                  <ellipse cx="640" cy="435" rx="70" ry="38"/>
+                </g>
+
+                <!-- Quebrada Piedra Alta -->
+                <path d="M-20 465 C 125 430, 215 415, 305 385 C 390 358, 435 430, 540 422 C 635 415, 745 455, 900 440" fill="none" stroke="#6E8F8A" stroke-width="5" stroke-linecap="round" stroke-opacity="0.72"/>
+                <path d="M-20 465 C 125 430, 215 415, 305 385 C 390 358, 435 430, 540 422 C 635 415, 745 455, 900 440" fill="none" stroke="#F4EFE6" stroke-width="1" stroke-dasharray="6 10" stroke-opacity="0.55"/>
+
+                <!-- Senderos -->
+                <g fill="none" stroke="#6E6250" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round">
+                  <path d="M85 268 Q 250 262 420 270"/>
+                  <path d="M420 270 Q 320 218 245 190"/>
+                  <path d="M420 270 Q 495 225 560 195"/>
+                  <path d="M560 195 Q 625 168 690 150"/>
+                  <path d="M420 270 Q 465 282 505 295"/>
+                  <path d="M505 295 Q 550 328 585 355"/>
+                  <path d="M420 270 Q 360 325 310 375"/>
+                  <path d="M505 295 Q 615 298 725 310"/>
+                  <path d="M725 310 Q 725 225 690 150"/>
+                </g>
+
+                <!-- Etiquetas geográficas discretas -->
+                <text x="58" y="256" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C655D" letter-spacing="0.14em">ACCESO KM 6.4</text>
+                <text x="415" y="452" font-family="IBM Plex Mono, monospace" font-size="9" fill="#4A6B66" letter-spacing="0.12em">QUEBRADA PIEDRA ALTA</text>
+                <text x="40" y="46" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4E564F" letter-spacing="0.14em">COTA 2.380 – 2.478 M</text>
+
+                <!-- Rosa de los vientos minimalista -->
+                <g transform="translate(822,56)" stroke="#4E564F" stroke-width="1" fill="none">
+                  <circle cx="0" cy="0" r="18" stroke-opacity="0.45"/>
+                  <path d="M0 -14 V14 M-14 0 H14" stroke-opacity="0.5"/>
+                  <path d="M0 -14 L3 -4 L0 -6 L-3 -4 Z" fill="#1B221D" stroke="none"/>
+                  <text x="-3.5" y="-22" font-family="IBM Plex Mono, monospace" font-size="9" fill="#1B221D" stroke="none">N</text>
+                </g>
+
+                <!-- Grupo dinámico de marcadores -->
+                <g id="mapPinsLayer"></g>
+              </svg>
+
+              <div class="map-legend">
+                <div class="map-legend-items">
+                  <span class="legend-dot"><i class="line-trail"></i><span data-i18n="mapLegendTrail">Sendero principal</span></span>
+                  <span class="legend-dot"><i class="line-creek"></i><span data-i18n="mapLegendCreek">Quebrada Piedra Alta</span></span>
+                  <span class="legend-dot"><i class="dot-refuge"></i><span data-i18n="mapLegendRefuge">Refugios</span></span>
+                </div>
+                <span data-i18n="mapHint">Pase o haga clic en los marcadores</span>
+              </div>
+            </div>
+
+            <div class="map-chip-list" id="mapChipList"></div>
+          </div>
+
+          <aside class="map-panel" id="mapDetailPanel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. UN DÍA EN ALISO (Oscuro Atmosférico) -->
+    <section class="section section--dark" id="ritmo">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="dayLabel">04 · El Ritmo</span>
+          <h2 data-i18n="dayTitle">Un día en Aliso.</h2>
+          <p data-i18n="daySubtitle">Sin itinerarios obligatorios. Así transcurren habitualmente veinticuatro horas en la reserva.</p>
+        </div>
+
+        <div class="day-tabs reveal" id="dayTabs" role="tablist" aria-label="Momentos del día"></div>
+        <div class="day-stage reveal" id="dayStage" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIAS & ADD-ONS -->
+    <section class="section" id="experiencias">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="expLabel">05 · Experiencias &amp; Bienestar</span>
+          <h2 data-i18n="expTitle">Rituales para sumar a su estadía.</h2>
+          <p data-i18n="expSubtitle">Puede añadir cualquiera de estas experiencias ahora mismo; quedarán preseleccionadas en su resumen de reserva.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar experiencias" id="expFilterTabs">
+            <button type="button" class="filter-tab is-active" data-exp-filter="all" data-i18n="expAll">Todas</button>
+            <button type="button" class="filter-tab" data-exp-filter="bienestar" data-i18n="expWellness">Bienestar</button>
+            <button type="button" class="filter-tab" data-exp-filter="aventura" data-i18n="expAdventure">Naturaleza</button>
+            <button type="button" class="filter-tab" data-exp-filter="gastronomia" data-i18n="expGastronomy">Gastronomía</button>
+          </div>
+        </div>
+
+        <div class="exp-grid" id="expGrid"></div>
+
+        <div class="exp-proceed-bar" id="expProceedBar">
+          <span id="expProceedCount">0 experiencias seleccionadas</span>
+          <button type="button" class="btn btn--clay btn--sm" data-open-booking data-open-step="2" data-i18n="expProceedBtn">Continuar con la reserva</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LA MESA DE ALISO -->
+    <section class="section section--sand" id="mesa">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="tableLabel">06 · La Mesa de Aliso</span>
+          <h2 data-i18n="tableTitle">Cocina de humo, huerta y cercanía.</h2>
+          <p data-i18n="tableSubtitle">Nuestro comedor recibe únicamente a huéspedes registrados y a ocho comensales externos por noche mediante reserva previa.</p>
+        </div>
+
+        <div class="menu-tabs reveal" role="tablist" aria-label="Carta estacional" id="menuTabs"></div>
+        <div class="menu-layout reveal" id="menuStage"></div>
+      </div>
+    </section>
+
+    <!-- 8. GALERÍA EDITORIAL -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="galLabel">07 · Archivo Visual</span>
+          <h2 data-i18n="galTitle">Luz natural, madera y silencio.</h2>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar galería" id="galleryFilterTabs">
+            <button type="button" class="filter-tab is-active" data-gal-filter="all" data-i18n="galAll">Todo</button>
+            <button type="button" class="filter-tab" data-gal-filter="refugios" data-i18n="galStays">Refugios</button>
+            <button type="button" class="filter-tab" data-gal-filter="naturaleza" data-i18n="galNature">Naturaleza</button>
+            <button type="button" class="filter-tab" data-gal-filter="mesa" data-i18n="galTable">La Mesa</button>
+            <button type="button" class="filter-tab" data-gal-filter="bienestar" data-i18n="galWellness">Bienestar</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. BONOS DE REGALO -->
+    <section class="section section--ivory" id="bonos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="giftLabel">08 · Bonos de Regalo</span>
+          <h2 data-i18n="giftTitle">Regala una pausa sin fechas fijas.</h2>
+          <p data-i18n="giftSubtitle">Un bono editable en papel algodón digital o impreso en sobre sellado, válido durante doce meses en cualquiera de nuestros refugios.</p>
+        </div>
+
+        <div class="gift-layout reveal">
+          <form class="gift-form" id="giftForm" novalidate>
+            <div class="gift-packages" id="giftPackages">
+              <button type="button" class="gift-pkg-btn is-active" data-gift-usd="295">
+                <strong data-i18n="giftPkg1">Escapada 1 Noche</strong>
+                <span data-price-usd="295">$295 USD</span>
+              </button>
+              <button type="button" class="gift-pkg-btn" data-gift-usd="560">
+                <strong data-i18n="giftPkg2">Refugio 2 Noches</strong>
+                <span data-price-usd="560">$560 USD</span>
+              </button>
+              <button type="button" class="gift-pkg-btn" data-gift-usd="185">
+                <strong data-i18n="giftPkg3">Ritual Spa &amp; Cena</strong>
+                <span data-price-usd="185">$185 USD</span>
+              </button>
+              <button type="button" class="gift-pkg-btn" data-gift-usd="custom">
+                <strong data-i18n="giftPkg4">Monto Libre</strong>
+                <span>USD</span>
+              </button>
+            </div>
+
+            <div class="field" id="giftCustomWrap" hidden>
+              <label for="giftCustomAmount">USD</label>
+              <input type="number" id="giftCustomAmount" min="100" max="3000" step="10" value="400">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="giftFor" data-i18n="giftForLabel">Para</label>
+                <input type="text" id="giftFor" maxlength="48" data-i18n-placeholder="giftForPlaceholder" placeholder="Ej. Valentina y Martín">
+              </div>
+              <div class="field">
+                <label for="giftFrom" data-i18n="giftFromLabel">De parte de</label>
+                <input type="text" id="giftFrom" maxlength="48" data-i18n-placeholder="giftFromPlaceholder" placeholder="Ej. Tu familia">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="giftNote" data-i18n="giftNoteLabel">Dedicatoria breve</label>
+              <textarea id="giftNote" rows="2" maxlength="120" data-i18n-placeholder="giftNotePlaceholder" placeholder="Que el bosque les regale un fin de semana despacio."></textarea>
+            </div>
+
+            <div class="gift-actions">
+              <button type="submit" class="btn btn--primary" data-i18n="giftCta">Solicitar bono por concierge</button>
+              <button type="button" class="btn btn--outline" id="giftPrintBtn" data-i18n="giftDownload">Imprimir vista previa</button>
+            </div>
+          </form>
+
+          <div class="voucher-preview-wrap">
+            <div class="voucher-card" id="voucherPreviewCard">
+              <div class="voucher-top">
+                <div>
+                  <div class="voucher-brand">ALISO</div>
+                  <div style="font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.18em;opacity:0.68;">2.420 M S.N.M.</div>
+                </div>
+                <span class="voucher-tag" data-i18n="giftCardTag">BONO DE ESTADÍA</span>
+              </div>
+
+              <div class="voucher-middle">
+                <div class="voucher-recipient" id="voucherRecipient">Valentina &amp; Martín</div>
+                <p class="voucher-note" id="voucherNoteText">Que el bosque les regale un fin de semana despacio.</p>
+              </div>
+
+              <div class="voucher-bottom">
+                <div class="voucher-amount">
+                  <strong id="voucherAmount">$295 USD</strong>
+                  <small data-i18n="giftValid">Válido por 12 meses · sin restricción de temporada</small>
+                </div>
+                <div class="voucher-from" id="voucherFromText">De: Tu familia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RESEÑAS & SOSTENIBILIDAD -->
+    <section class="section" id="sostenibilidad">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="revLabel">09 · Voces de Huéspedes</span>
+          <h2 data-i18n="revTitle">Lo que se recuerda al volver.</h2>
+        </div>
+
+        <div class="reviews-grid reveal" id="reviewsGrid"></div>
+
+        <div class="sustainability-banner reveal">
+          <div>
+            <span class="eyebrow" style="margin-bottom:0.55rem;" data-i18n="sustEyebrow">Compromiso real</span>
+            <h3 data-i18n="sustTitle">Un árbol nativo por cada estadía.</h3>
+            <p data-i18n="sustBody">El 82% de nuestra energía diurna proviene del sol, las aguas grises atraviesan humedales de juncos y cada huésped aporta directamente a la reforestación del corredor de la vereda.</p>
+          </div>
+          <button type="button" class="btn btn--outline-light" data-open-legal="sustainability" data-i18n="sustBtn">Leer carta de sostenibilidad</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CÓMO LLEGAR & FAQ -->
+    <section class="section section--sand" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="faqLabel">10 · Llegada &amp; Preguntas</span>
+          <h2 data-i18n="faqTitle">Antes de subir a la montaña.</h2>
+        </div>
+
+        <div class="faq-layout reveal">
+          <aside class="access-card">
+            <h3 data-i18n="faqAccessTitle">Acceso y coordenadas</h3>
+            <ul class="access-list">
+              <li><span data-i18n="faqCheckLabel">Check-in / Check-out</span><strong>15:00 / 12:00</strong></li>
+              <li><span data-i18n="faqRoadLabel">Último tramo</span><strong data-i18n="faqRoadVal">2,2 km en placa huella y afirmado compacto</strong></li>
+              <li><span data-i18n="faqCoordsLabel">Coordenadas</span><strong id="faqCoordsVal">06°11′42″N · 75°23′18″W</strong></li>
+              <li><span data-i18n="faqConciergeLabel">Concierge</span><strong id="faqHoursVal">07:00 – 22:00 diario</strong></li>
+            </ul>
+            <div class="access-actions">
+              <button type="button" class="btn btn--primary btn--block" data-open-weather data-i18n="faqWeatherBtn">Ver guía de clima y equipaje</button>
+              <a class="btn btn--outline btn--block" id="faqMapsLink" href="https://maps.google.com/?q=6.195,-75.3883" target="_blank" rel="noopener noreferrer" data-i18n="faqMapsBtn">Abrir coordenadas en mapa</a>
+            </div>
+          </aside>
+
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand-link" aria-label="ALISO">
+            <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="40" height="40" rx="3" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
+              <path d="M10.5 32.5L22 11L33.5 32.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M15.5 27.5H28.5" stroke="#C59B5F" stroke-width="1.25" stroke-linecap="square"/>
+              <path d="M22 17.5V32.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-wordmark">
+              <span class="brand-name">ALISO</span>
+              <span class="brand-sub" id="brandSubFooter">Refugio de Bosque</span>
+            </span>
+          </a>
+          <p data-i18n="footerTagline">Hospitalidad de baja densidad en la reserva de niebla. Cuatro refugios, mesa de huerta y silencio.</p>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerNavTitle">Explorar</h4>
+          <ul class="footer-links">
+            <li><a href="#refugios" data-i18n="navStays">Refugios</a></li>
+            <li><a href="#mapa" data-i18n="navMap">La Finca</a></li>
+            <li><a href="#experiencias" data-i18n="navExperiences">Experiencias</a></li>
+            <li><a href="#mesa" data-i18n="navTable">La Mesa</a></li>
+            <li><a href="#bonos" data-i18n="navGifts">Bonos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerContactTitle">Contacto directo</h4>
+          <ul class="footer-links">
+            <li><a id="footerEmail" href="mailto:estadias@refugioaliso.com">estadias@refugioaliso.com</a></li>
+            <li><a id="footerPhone" href="tel:+573145550194">+57 314 555 0194</a></li>
+            <li id="footerAddress">Vereda Piedra Alta, Km 6.4</li>
+            <li id="footerIg">@refugioaliso</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerNewsTitle">Cartas del bosque</h4>
+          <p style="font-size:0.86rem;color:var(--ink-on-dark-muted);" data-i18n="footerNewsDesc">Escribimos cuatro veces al año cuando cambia la cosecha o abrimos fechas nuevas.</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Correo electrónico</label>
+            <input type="email" id="newsletterEmail" data-i18n-placeholder="footerNewsPlaceholder" placeholder="Su correo electrónico" required>
+            <button type="submit" class="btn btn--clay btn--sm" data-i18n="footerNewsBtn">Suscribirse</button>
+          </form>
+          <p class="newsletter-msg" id="newsletterMsg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright">© 2026 ALISO Hospedaje Rural S.A.S.</span>
+        <div class="footer-legal">
+          <button type="button" data-open-legal="cancellation" data-i18n="footerLegalCancel">Política de cancelación</button>
+          <button type="button" data-open-legal="privacy" data-i18n="footerLegalPrivacy">Privacidad y uso demo</button>
+          <button type="button" data-open-legal="sustainability" data-i18n="footerLegalSust">Sostenibilidad</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra móvil sticky -->
+  <div class="mobile-book-bar">
+    <div>
+      <small data-i18n="mobileFrom">Desde</small>
+      <strong id="mobileMinPrice">$265 USD</strong>
+    </div>
+    <button type="button" class="btn btn--clay btn--sm" data-open-booking data-i18n="mobileBookCta">Reservar estadía</button>
+  </div>
+
+  <!-- FAB Concierge Desktop -->
+  <a class="concierge-fab" id="conciergeFab" href="https://wa.me/573145550194" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Concierge por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+    </svg>
+    <span data-i18n="fabConcierge">Concierge</span>
+  </a>
+
+  <!-- Modal: Motor de Reservas Multi-Paso -->
+  <div class="overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <div class="modal-sheet booking-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" data-i18n="bookEyebrow">Motor de reserva directa</span>
+          <h3 id="bookingModalTitle" data-i18n="bookTitle">Diseñe su estadía</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="booking-steps" id="bookingStepPills">
+        <button type="button" class="step-pill is-active" data-step-pill="1">01 · <span data-i18n="bookStep1">Fechas &amp; Refugio</span></button>
+        <button type="button" class="step-pill" data-step-pill="2">02 · <span data-i18n="bookStep2">Experiencias</span></button>
+        <button type="button" class="step-pill" data-step-pill="3">03 · <span data-i18n="bookStep3">Sus datos</span></button>
+        <button type="button" class="step-pill" data-step-pill="4">04 · <span data-i18n="bookStep4">Confirmación</span></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="booking-layout">
+          <div id="bookingStepsContainer">
+            <!-- Paso 1 -->
+            <div class="booking-pane is-active" data-pane="1">
+              <p class="eyebrow" data-i18n="bookSelectStay">Elija su refugio</p>
+              <div class="room-pick-grid" id="bookingRoomPicker"></div>
+
+              <div class="form-grid-2" style="margin-bottom:1rem;align-items:end;">
+                <div>
+                  <p class="eyebrow" style="margin-bottom:0.35rem;" data-i18n="bookSelectDates">Seleccione llegada y salida</p>
+                  <p style="font-size:0.82rem;color:var(--ink-muted);" data-i18n="bookCalendarHint">Los días tachados ya no tienen disponibilidad para este refugio. Viernes y sábado aplican tarifa de fin de semana.</p>
+                </div>
+                <div class="field">
+                  <label for="bookingGuests" data-i18n="bookGuestsLabel">Número de huéspedes</label>
+                  <select id="bookingGuests">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="calendar-box" id="bookingCalendar"></div>
+              <p class="field-error" id="bookingStep1Err"></p>
+
+              <div class="booking-nav-row">
+                <span></span>
+                <button type="button" class="btn btn--primary" id="bookingToStep2" data-i18n="bookNext">Continuar</button>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="booking-pane" data-pane="2">
+              <p class="eyebrow" data-i18n="bookAddonsTitle">Experiencias añadidas</p>
+              <div class="addon-list" id="bookingAddonsList"></div>
+              <div class="booking-nav-row">
+                <button type="button" class="btn btn--outline" data-goto-step="1" data-i18n="bookPrev">Volver</button>
+                <button type="button" class="btn btn--primary" data-goto-step="3" data-i18n="bookNext">Continuar</button>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="booking-pane" data-pane="3">
+              <form id="bookingGuestForm" novalidate>
+                <div class="form-grid-2" style="margin-bottom:0.9rem;">
+                  <div class="field">
+                    <label for="guestName" data-i18n="bookGuestName">Nombre completo</label>
+                    <input type="text" id="guestName" required autocomplete="name">
+                    <span class="field-error" id="errGuestName"></span>
+                  </div>
+                  <div class="field">
+                    <label for="guestPhone" data-i18n="bookGuestPhone">WhatsApp / Teléfono</label>
+                    <input type="tel" id="guestPhone" required autocomplete="tel">
+                    <span class="field-error" id="errGuestPhone"></span>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:0.9rem;">
+                  <label for="guestEmail" data-i18n="bookGuestEmail">Correo electrónico</label>
+                  <input type="email" id="guestEmail" required autocomplete="email">
+                  <span class="field-error" id="errGuestEmail"></span>
+                </div>
+                <div class="field" style="margin-bottom:0.9rem;">
+                  <label for="guestNotes" data-i18n="bookGuestNotes">Notas o requerimientos especiales</label>
+                  <textarea id="guestNotes" rows="3" data-i18n-placeholder="bookGuestNotesPlaceholder" placeholder="Celebración, restricciones alimentarias, hora aproximada de llegada o viaje con perro…"></textarea>
+                </div>
+                <p style="font-size:0.78rem;color:var(--ink-muted);" data-i18n="bookForeignTaxNote">Visitantes extranjeros con sello de ingreso en pasaporte están exentos de IVA.</p>
+
+                <div class="booking-nav-row">
+                  <button type="button" class="btn btn--outline" data-goto-step="2" data-i18n="bookPrev">Volver</button>
+                  <button type="submit" class="btn btn--clay" data-i18n="bookConfirmBtn">Confirmar reserva (demo)</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Paso 4: Confirmación -->
+            <div class="booking-pane" data-pane="4">
+              <div class="confirm-card" id="bookingConfirmCard"></div>
+            </div>
+          </div>
+
+          <!-- Resumen lateral sticky -->
+          <aside class="booking-summary" id="bookingSummary"></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Detalle de Refugio -->
+  <div class="overlay" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle" aria-hidden="true">
+    <div class="modal-sheet drawer-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="roomModalCode">R-01</span>
+          <h3 id="roomModalTitle">Refugio</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="roomModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Guía de Clima y Equipaje -->
+  <div class="overlay" id="weatherModal" role="dialog" aria-modal="true" aria-labelledby="weatherModalTitle" aria-hidden="true">
+    <div class="modal-sheet drawer-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" data-i18n="weatherEyebrow">Guía práctica</span>
+          <h3 id="weatherModalTitle" data-i18n="weatherTitle">Clima actual y qué empacar</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="weatherModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Legal / Sostenibilidad -->
+  <div class="overlay" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" aria-hidden="true">
+    <div class="modal-sheet drawer-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">ALISO</span>
+          <h3 id="legalModalTitle">Información</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox de Galería -->
+  <div class="overlay lightbox-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visor de fotografías" aria-hidden="true">
+    <button type="button" class="lightbox-close" data-close-modal aria-label="Cerrar visor">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente foto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Notificaciones toast -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- Scripts diferidos clásicos (compatibles con hosting estático y file://) -->
+  <script defer src="js/brand-config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/booking.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

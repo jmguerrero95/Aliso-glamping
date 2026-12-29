@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 48" width="216" height="48" fill="none">
+  <g stroke="currentColor">
+    <rect x="2" y="4" width="40" height="40" rx="3" stroke-width="1.15" stroke-opacity="0.55"/>
+    <path d="M10.5 34.5L22 13L33.5 34.5" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M15.5 29.5H28.5" stroke="#9F5C3B" stroke-width="1.2" stroke-linecap="square"/>
+    <path d="M22 19.5V34.5" stroke-width="1.15" stroke-linecap="round"/>
+    <path d="M22 25C20.2 23.8 18.8 24.1 18 24.8" stroke-width="1.05" stroke-linecap="round"/>
+    <path d="M22 23.2C23.8 22 25.1 22.3 25.9 23" stroke-width="1.05" stroke-linecap="round"/>
+  </g>
+  <text x="56" y="25" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="500" letter-spacing="0.28em">ALISO</text>
+  <text x="57" y="38.5" fill="currentColor" fill-opacity="0.72" font-family="'IBM Plex Mono', monospace" font-size="8.2" font-weight="400" letter-spacing="0.2em">REFUGIO DE BOSQUE</text>
+</svg>

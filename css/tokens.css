@@ -1,0 +1,65 @@
+/* ==========================================================================
+   ALISO — Design Tokens
+   Paleta editorial de papel crudo, travertino, musgo y pino oscuro.
+   ========================================================================== */
+
+:root {
+  /* Superficies */
+  --bg-paper: #F4EFE6;
+  --bg-sand: #EAE2D3;
+  --bg-ivory: #FBF8F3;
+  --bg-forest: #18211B;
+  --bg-forest-soft: #222E26;
+  --bg-forest-elev: #28362D;
+
+  /* Tintas */
+  --ink-primary: #1B221D;
+  --ink-secondary: #434C45;
+  --ink-muted: #5C655D;
+  --ink-on-dark: #F4EFE6;
+  --ink-on-dark-muted: rgba(244, 239, 230, 0.72);
+
+  /* Acentos naturales */
+  --accent-moss: #3A4F3E;
+  --accent-moss-hover: #2C3D30;
+  --accent-clay: #9F5C3B;
+  --accent-clay-hover: #874B2E;
+  --accent-ochre: #C59B5F;
+
+  /* Líneas y divisores */
+  --line-light: rgba(27, 34, 29, 0.13);
+  --line-strong: rgba(27, 34, 29, 0.24);
+  --line-dark: rgba(244, 239, 230, 0.16);
+  --line-dark-strong: rgba(244, 239, 230, 0.30);
+
+  /* Tipografías */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Escala tipográfica fluida */
+  --fs-display: clamp(2.85rem, 6.2vw, 5.4rem);
+  --fs-h2: clamp(2.15rem, 4.1vw, 3.45rem);
+  --fs-h3: clamp(1.45rem, 2.2vw, 2rem);
+  --fs-body: clamp(0.95rem, 1.05vw, 1.02rem);
+  --fs-small: 0.875rem;
+  --fs-micro: 0.72rem;
+
+  /* Espaciado & layout */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.25rem);
+  --section-py: clamp(4.5rem, 9vw, 8.25rem);
+  --header-h: 76px;
+
+  /* Radios editoriales (discretos, nunca SaaS burbuja) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Sombras sutiles */
+  --shadow-soft: 0 18px 50px -28px rgba(24, 33, 27, 0.22);
+  --shadow-float: 0 24px 64px -20px rgba(14, 20, 16, 0.32);
+
+  /* Curvas */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
