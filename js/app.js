@@ -20,6 +20,7 @@
       roomSlideIndex: {},
       lightboxIndex: 0,
       giftAmountUSD: 295,
+      giftAmountLocal: 1500000,
       giftCustom: false,
       checkIn: null,
       checkOut: null,
@@ -31,13 +32,25 @@
       return dict[key] !== undefined ? dict[key] : key;
     },
 
-    formatPrice(usdAmount) {
-      const c = window.BRAND_CONFIG.currencies[this.state.currency] || window.BRAND_CONFIG.currencies.USD;
-      const converted = Math.round(usdAmount * c.rate);
+    getCurrency() {
+      return window.BRAND_CONFIG.currencies[this.state.currency] || window.BRAND_CONFIG.currencies.COP;
+    },
+
+    toLocal(usdAmount) {
+      return Math.round(usdAmount * this.getCurrency().rate);
+    },
+
+    formatLocalAmount(localAmount) {
+      const c = this.getCurrency();
+      const rounded = Math.round(localAmount);
       const formatted = new Intl.NumberFormat(c.locale, {
         maximumFractionDigits: c.decimals
-      }).format(converted);
+      }).format(rounded);
       return c.code === 'EUR' ? `${formatted} €` : `${c.symbol}${formatted} ${c.code}`;
+    },
+
+    formatPrice(usdAmount) {
+      return this.formatLocalAmount(this.toLocal(usdAmount));
     },
 
     toast(message) {
@@ -117,6 +130,7 @@
       this.renderGallery();
       this.renderReviews();
       this.renderFaq();
+      this.syncGiftCustomCurrency(false);
       this.updateGiftPreview();
       this.updateStaticPrices();
       if (window.BookingEngine && window.BookingEngine.app) {
@@ -603,6 +617,35 @@
     },
 
     /* ---------------- BONOS DE REGALO ---------------- */
+    syncGiftCustomCurrency(resetValue = true) {
+      const cfg = {
+        COP: { min: 200000, max: 12000000, step: 50000, value: 1500000 },
+        USD: { min: 100, max: 3000, step: 10, value: 400 },
+        EUR: { min: 100, max: 2800, step: 10, value: 370 }
+      }[this.state.currency] || { min: 100, max: 3000, step: 10, value: 400 };
+
+      const btnCurr = document.getElementById('giftCustomBtnCurrency');
+      const label = document.getElementById('giftCustomLabel');
+      const input = document.getElementById('giftCustomAmount');
+      if (btnCurr) btnCurr.textContent = this.state.currency;
+      if (label) label.textContent = this.state.currency;
+      if (input) {
+        input.min = String(cfg.min);
+        input.max = String(cfg.max);
+        input.step = String(cfg.step);
+        if (resetValue || !input.value) {
+          input.value = String(cfg.value);
+        }
+        this.state.giftAmountLocal = Number(input.value) || cfg.value;
+      }
+    },
+
+    getGiftAmountFormatted() {
+      return this.state.giftCustom
+        ? this.formatLocalAmount(this.state.giftAmountLocal)
+        : this.formatPrice(this.state.giftAmountUSD);
+    },
+
     updateGiftPreview() {
       const lang = this.state.lang;
       const forVal = document.getElementById('giftFor').value.trim();
@@ -613,7 +656,7 @@
       const fromDisplay = fromVal || (lang === 'es' ? 'Tu\u00A0familia' : 'Your\u00A0family');
       document.getElementById('voucherFromText').textContent = `${lang === 'es' ? 'De:' : 'From:'}\u00A0${fromDisplay.replace(/\s+/g, '\u00A0')}`;
       document.getElementById('voucherNoteText').textContent = noteVal || this.t('giftNotePlaceholder');
-      document.getElementById('voucherAmount').textContent = this.formatPrice(this.state.giftAmountUSD);
+      document.getElementById('voucherAmount').textContent = this.getGiftAmountFormatted();
     },
 
     /* ---------------- RESEÑAS & FAQ ---------------- */
@@ -756,6 +799,7 @@
           this.state.currency = e.target.value;
           document.getElementById('currencySelect').value = this.state.currency;
           document.getElementById('currencySelectMobile').value = this.state.currency;
+          this.syncGiftCustomCurrency(true);
           this.renderAll();
         });
       });
@@ -803,7 +847,7 @@
           if (btn.dataset.giftUsd === 'custom') {
             this.state.giftCustom = true;
             customWrap.hidden = false;
-            this.state.giftAmountUSD = Number(document.getElementById('giftCustomAmount').value) || 400;
+            this.syncGiftCustomCurrency(false);
           } else {
             this.state.giftCustom = false;
             customWrap.hidden = true;
@@ -813,7 +857,8 @@
         });
       });
       document.getElementById('giftCustomAmount').addEventListener('input', (e) => {
-        this.state.giftAmountUSD = Math.max(50, Number(e.target.value) || 100);
+        const minVal = Number(e.target.min) || 50;
+        this.state.giftAmountLocal = Math.max(minVal, Number(e.target.value) || minVal);
         this.updateGiftPreview();
       });
       ['giftFor', 'giftFrom', 'giftNote'].forEach((id) => {
@@ -827,7 +872,7 @@
       document.getElementById('giftForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const recipient = document.getElementById('voucherRecipient').textContent;
-        const msg = `Hola ${window.BRAND_CONFIG.brandName}, deseo solicitar un Bono de Regalo por ${this.formatPrice(this.state.giftAmountUSD)} para ${recipient}.`;
+        const msg = `Hola ${window.BRAND_CONFIG.brandName}, deseo solicitar un Bono de Regalo por ${this.getGiftAmountFormatted()} para ${recipient}.`;
         window.open(`https://wa.me/${window.BRAND_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
 
@@ -876,6 +921,8 @@
       // Teclado (capture phase para cerrar todos los modales con Escape sin interferencia)
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' || e.key === 'Esc') {
+          const hasOpen = document.querySelector('.overlay.is-open, .mobile-drawer.is-open');
+          if (hasOpen) e.preventDefault();
           this.closeAllModals();
           this.closeMobileDrawer();
           return;
@@ -921,9 +968,14 @@
           fab.classList.remove('is-avoiding');
           return;
         }
+        const footer = document.querySelector('.site-footer');
+        if (footer && footer.getBoundingClientRect().top < window.innerHeight) {
+          fab.classList.add('is-avoiding');
+          return;
+        }
         const fr = fab.getBoundingClientRect();
         const pad = 10;
-        const targets = document.querySelectorAll('.exp-toggle-btn, .footer-links a, .footer-legal button, .exp-proceed-bar.is-visible');
+        const targets = document.querySelectorAll('.exp-toggle-btn, .exp-proceed-bar.is-visible');
         let collides = false;
         for (const el of targets) {
           const r = el.getBoundingClientRect();

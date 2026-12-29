@@ -198,34 +198,36 @@
       const room = this.getSelectedRoom();
       const cfg = window.BRAND_CONFIG.pricing;
       const nights = this.getNights();
-      let stayUSD = 0;
+      const weekdayLocal = this.app.toLocal(room.priceWeekdayUSD);
+      const weekendLocal = this.app.toLocal(room.priceWeekendUSD);
+      let stayLocal = 0;
 
       if (nights > 0) {
         let cursor = startOfDay(this.app.state.checkIn);
         for (let i = 0; i < nights; i++) {
           const dow = cursor.getDay(); // 5 = Fri, 6 = Sat
-          stayUSD += (dow === 5 || dow === 6) ? room.priceWeekendUSD : room.priceWeekdayUSD;
+          stayLocal += (dow === 5 || dow === 6) ? weekendLocal : weekdayLocal;
           cursor = addDays(cursor, 1);
         }
       }
 
       const extraGuests = Math.max(0, this.app.state.guests - 2);
-      const extraUSD = extraGuests * nights * cfg.extraGuestFeeUSD;
+      const extraLocal = extraGuests * nights * this.app.toLocal(cfg.extraGuestFeeUSD);
 
-      let addonsUSD = 0;
+      let addonsLocal = 0;
       this.app.state.selectedAddons.forEach((id) => {
         const exp = window.SITE_DATA.experiences.find((x) => x.id === id);
-        if (exp) addonsUSD += exp.priceUSD;
+        if (exp) addonsLocal += this.app.toLocal(exp.priceUSD);
       });
 
-      const subtotalUSD = stayUSD + extraUSD + addonsUSD;
-      const discountUSD = this.appliedPromo ? Math.round(subtotalUSD * (this.appliedPromo.percent / 100)) : 0;
-      const netUSD = Math.max(0, subtotalUSD - discountUSD);
-      const taxUSD = Math.round(netUSD * cfg.taxRate);
-      const totalUSD = netUSD + taxUSD;
-      const depositUSD = Math.round(totalUSD * cfg.depositRate);
+      const subtotalLocal = stayLocal + extraLocal + addonsLocal;
+      const discountLocal = this.appliedPromo ? Math.round(subtotalLocal * (this.appliedPromo.percent / 100)) : 0;
+      const netLocal = Math.max(0, subtotalLocal - discountLocal);
+      const taxLocal = Math.round(netLocal * cfg.taxRate);
+      const totalLocal = netLocal + taxLocal;
+      const depositLocal = Math.round(totalLocal * cfg.depositRate);
 
-      return { nights, stayUSD, extraGuests, extraUSD, addonsUSD, subtotalUSD, discountUSD, taxUSD, totalUSD, depositUSD };
+      return { nights, stayLocal, extraGuests, extraLocal, addonsLocal, subtotalLocal, discountLocal, taxLocal, totalLocal, depositLocal };
     },
 
     render() {
@@ -305,7 +307,8 @@
 
       const year = this.viewMonth.getFullYear();
       const month = this.viewMonth.getMonth();
-      const monthTitle = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(this.viewMonth);
+      const rawMonthTitle = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(this.viewMonth);
+      const monthTitle = rawMonthTitle.charAt(0).toUpperCase() + rawMonthTitle.slice(1);
       const firstDay = new Date(year, month, 1);
       const offset = (firstDay.getDay() + 6) % 7; // Lunes primero
       const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -453,14 +456,14 @@
         <div class="summary-row"><span>${this.app.t('bookCheckInOut')}</span><strong>${fmtDate(this.app.state.checkIn)} → ${fmtDate(this.app.state.checkOut)}</strong></div>
         <div class="summary-row"><span>${this.app.t('qbGuests')}</span><strong>${this.app.state.guests}</strong></div>
         <div class="summary-divider"></div>
-        <div class="summary-row"><span>${this.app.t('bookSubtotalStay')} (${calc.nights} ${nightWord})</span><strong>${this.app.formatPrice(calc.stayUSD)}</strong></div>
-        ${calc.extraUSD > 0 ? `<div class="summary-row"><span>${this.app.t('bookExtraGuest')} (+${calc.extraGuests})</span><strong>${this.app.formatPrice(calc.extraUSD)}</strong></div>` : ''}
+        <div class="summary-row"><span>${this.app.t('bookSubtotalStay')} (${calc.nights} ${nightWord})</span><strong>${this.app.formatLocalAmount(calc.stayLocal)}</strong></div>
+        ${calc.extraLocal > 0 ? `<div class="summary-row"><span>${this.app.t('bookExtraGuest')} (+${calc.extraGuests})</span><strong>${this.app.formatLocalAmount(calc.extraLocal)}</strong></div>` : ''}
         ${addonRows}
-        ${calc.discountUSD > 0 ? `<div class="summary-row" style="color:var(--accent-moss);"><span>${this.app.t('bookDiscount')} (${this.appliedPromo.code})</span><strong>-${this.app.formatPrice(calc.discountUSD)}</strong></div>` : ''}
-        <div class="summary-row"><span>${this.app.t('bookTax')}</span><strong>${this.app.formatPrice(calc.taxUSD)}</strong></div>
+        ${calc.discountLocal > 0 ? `<div class="summary-row" style="color:var(--accent-moss);"><span>${this.app.t('bookDiscount')} (${this.appliedPromo.code})</span><strong>-${this.app.formatLocalAmount(calc.discountLocal)}</strong></div>` : ''}
+        <div class="summary-row"><span>${this.app.t('bookTax')}</span><strong>${this.app.formatLocalAmount(calc.taxLocal)}</strong></div>
         <div class="summary-divider"></div>
-        <div class="summary-row summary-total"><span>${this.app.t('bookTotal')}</span><strong>${this.app.formatPrice(calc.totalUSD)}</strong></div>
-        <div class="summary-deposit"><span>${this.app.t('bookDeposit')}</span><strong>${this.app.formatPrice(calc.depositUSD)}</strong></div>
+        <div class="summary-row summary-total"><span>${this.app.t('bookTotal')}</span><strong>${this.app.formatLocalAmount(calc.totalLocal)}</strong></div>
+        <div class="summary-deposit"><span>${this.app.t('bookDeposit')}</span><strong>${this.app.formatLocalAmount(calc.depositLocal)}</strong></div>
         <p class="summary-tax-note">${this.app.t('bookTaxNote')}</p>
 
         <div class="promo-box">
@@ -554,8 +557,8 @@
         `Fechas: ${fmtDate(this.app.state.checkIn)} al ${fmtDate(this.app.state.checkOut)} (${calc.nights} noches)`,
         `Huéspedes: ${this.app.state.guests}`,
         `Titular: ${guest.name}`,
-        `Total estimado: ${this.app.formatPrice(calc.totalUSD)}`,
-        `Anticipo (30%): ${this.app.formatPrice(calc.depositUSD)}`
+        `Total estimado: ${this.app.formatLocalAmount(calc.totalLocal)}`,
+        `Anticipo (30%): ${this.app.formatLocalAmount(calc.depositLocal)}`
       ].join('\n');
       const waHref = `https://wa.me/${window.BRAND_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(waLines)}`;
 
@@ -580,8 +583,8 @@
           <div class="summary-row"><span>${this.app.t('qbCheckOut')}</span><strong>${fmtDate(this.app.state.checkOut)} · ${window.BRAND_CONFIG.contact.checkOut}</strong></div>
           <div class="summary-row"><span>${this.app.t('bookGuestName')}</span><strong>${guest.name}</strong></div>
           <div class="summary-row"><span>${this.app.t('bookGuestEmail')}</span><strong>${guest.email}</strong></div>
-          <div class="summary-row summary-total"><span>${this.app.t('bookTotal')}</span><strong>${this.app.formatPrice(calc.totalUSD)}</strong></div>
-          <div class="summary-row"><span>${this.app.t('bookDeposit')}</span><strong style="color:var(--accent-clay);">${this.app.formatPrice(calc.depositUSD)}</strong></div>
+          <div class="summary-row summary-total"><span>${this.app.t('bookTotal')}</span><strong>${this.app.formatLocalAmount(calc.totalLocal)}</strong></div>
+          <div class="summary-row"><span>${this.app.t('bookDeposit')}</span><strong style="color:var(--accent-clay);">${this.app.formatLocalAmount(calc.depositLocal)}</strong></div>
         </div>
 
         <div class="confirm-actions">
