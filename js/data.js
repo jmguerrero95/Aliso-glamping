@@ -1,12 +1,13 @@
 /**
  * Base de datos editorial bilingüe — ALISO Refugio de Bosque
- * Fotografía libre de derechos bajo licencia Unsplash.
+ * 47 fotografías únicas bajo licencia libre Unsplash (sin duplicados entre secciones).
  */
 window.SITE_DATA = {
-  heroImage: 'https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&fit=crop&w=1800&q=82',
+  heroImage: 'https://images.unsplash.com/photo-1694539748756-c211e49e07a0?auto=format&fit=crop&w=1800&h=1100&q=82',
+  heroFallback: 'https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&fit=crop&w=1800&h=1100&q=82',
   philosophyImages: {
-    main: 'https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&fit=crop&w=1200&q=80',
-    secondary: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=900&q=80'
+    main: 'https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&fit=crop&w=1000&h=1250&q=80',
+    secondary: 'https://images.unsplash.com/photo-1504538352330-601f8d050f80?auto=format&fit=crop&w=900&h=675&q=80'
   },
 
   accommodations: [
@@ -16,8 +17,8 @@ window.SITE_DATA = {
       code: 'R-01',
       name: { es: 'Domo Niebla', en: 'Niebla Dome' },
       tagline: {
-        es: 'Cúpula geodésica suspendida sobre deck de roble con ventanal al valle.',
-        en: 'Geodesic dome suspended on an oak deck facing the valley mist.'
+        es: 'Cúpula geodésica sobre deck de roble con ventanal orientado al valle.',
+        en: 'Geodesic dome on an oak deck facing the cloud-filled valley.'
       },
       areaM2: 54,
       maxGuests: 2,
@@ -28,8 +29,8 @@ window.SITE_DATA = {
       priceWeekendUSD: 310,
       badge: { es: 'Solo adultos', en: 'Adults only' },
       description: {
-        es: 'Levantado sobre pilotes para no interrumpir la escorrentía natural del terreno, el Domo Niebla mira de frente al corredor de nubes bajas. Adentro, la acústica de la madera y una estufa de leña sellada sostienen una temperatura pareja cuando cae la tarde. El deck privado guarda un telescopio refractor para las noches despejadas de diciembre a marzo.',
-        en: 'Elevated on timber stilts to preserve the forest slope, Niebla Dome faces the low cloud corridor. Inside, warm timber acoustics and a sealed wood stove hold steady warmth after dusk. The private deck keeps a refractor telescope ready for clear mountain nights.'
+        es: 'Levantado sobre pilotes para no interrumpir la escorrentía natural del terreno, el Domo Niebla mira de frente al corredor de nubes bajas. Adentro, la madera y una estufa de leña sellada sostienen una temperatura pareja cuando cae la tarde. El deck privado guarda un telescopio refractor para las noches despejadas de diciembre a marzo.',
+        en: 'Elevated on timber stilts to preserve the forest slope, Niebla Dome faces the low cloud corridor. Inside, warm timber and a sealed wood stove hold steady warmth after dusk. The private deck keeps a refractor telescope ready for clear mountain nights.'
       },
       amenities: {
         es: [
@@ -50,15 +51,15 @@ window.SITE_DATA = {
         ]
       },
       included: {
-        es: ['Desayuno de montaña en casa o en el deck', 'Acceso libre a senderos propios', 'Estacionamiento privado'],
-        en: ['Mountain breakfast served in-room or at the dining hall', 'Private forest trails access', 'Private parking']
+        es: ['Desayuno de montaña en el comedor o en el deck', 'Acceso libre a senderos propios', 'Estacionamiento privado en entrada'],
+        en: ['Mountain breakfast served in-room or at the dining hall', 'Private forest trails access', 'Private parking at the gate']
       },
       images: [
-        'https://images.unsplash.com/photo-1777768785766-db03f4333406?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1638939674935-02c70476ea20?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1638939674965-742241169eef?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1786881606983-fd34d27e4028?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1638939674935-02c70476ea20?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1638939674965-742241169eef?auto=format&fit=crop&w=1280&h=800&q=80'
       ],
-      fallbackImage: 'https://images.unsplash.com/photo-1432817495152-77aa949fb1e2?auto=format&fit=crop&w=1200&q=80',
+      fallbackImage: 'https://images.unsplash.com/photo-1638939674935-02c70476ea20?auto=format&fit=crop&w=1280&h=800&q=80',
       unavailableOffsets: [3, 4, 11, 12, 19, 25]
     },
     {
@@ -72,15 +73,15 @@ window.SITE_DATA = {
       },
       areaM2: 68,
       maxGuests: 2,
-      bedType: { es: 'Cama King · colchón ortopédico', en: 'King bed · natural latex' },
+      bedType: { es: 'Cama King · colchón de látex natural', en: 'King bed · natural latex' },
       adultsOnly: true,
       petFriendly: false,
       priceWeekdayUSD: 340,
       priceWeekendUSD: 395,
       badge: { es: 'Más solicitado', en: 'Most requested' },
       description: {
-        es: 'Pensado para quien prefiere líneas limpias y silencio absoluto. Dos muros completos de vidrio con cámara térmica eliminan la frontera con los troncos de ciprés. La zona húmeda integra piedra volcánica tallada, ducha exterior resguardada y una tina de cedro rojo alimentada con agua de nacimiento.',
-        en: 'Designed for travelers drawn to quiet geometry. Two full walls of double-glazed glass erase the seam between room and cypress trunks. The bath area pairs carved volcanic stone, a sheltered outdoor shower, and a red cedar soaking tub fed by spring water.'
+        es: 'Pensado para quienes prefieren líneas limpias y privacidad entre árboles altos. Dos muros completos de vidrio con cámara térmica abren el cuarto hacia los troncos de ciprés. La zona húmeda integra piedra volcánica tallada, ducha exterior resguardada y una tina de cedro rojo alimentada con agua de nacimiento.',
+        en: 'Designed for travelers drawn to clean lines and woodland privacy. Two full walls of double-glazed glass open the room onto cypress trunks. The bath area pairs carved volcanic stone, a sheltered outdoor shower, and a red cedar soaking tub fed by spring water.'
       },
       amenities: {
         es: [
@@ -89,7 +90,7 @@ window.SITE_DATA = {
           'Ducha de piedra interior y exterior',
           'Piso radiante en zona de descanso y baño',
           'Minibar curado con vinos de altura y quesos locales',
-          'Sistema de audio de bajo perfil (sin televisores)'
+          'Parlante bluetooth de bajo perfil (sin televisores)'
         ],
         en: [
           'Double-glazed floor-to-ceiling acoustic glass walls',
@@ -97,7 +98,7 @@ window.SITE_DATA = {
           'Indoor and sheltered outdoor volcanic stone shower',
           'Radiant heated flooring in bedroom and bath',
           'Curated minibar with high-altitude wines and cheeses',
-          'Discreet acoustic speaker system (screen-free room)'
+          'Compact acoustic speaker (screen-free room)'
         ]
       },
       included: {
@@ -105,21 +106,21 @@ window.SITE_DATA = {
         en: ['Breakfast served until 11:00', 'One cedar sauna session (45 min)', 'Welcome bottle of regional wine']
       },
       images: [
-        'https://images.unsplash.com/photo-1568707126892-99e6470ce9bf?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1642755622932-d1e0cb783dc5?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1568707126892-99e6470ce9bf?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1642755622932-d1e0cb783dc5?auto=format&fit=crop&w=1280&h=800&q=80'
       ],
-      fallbackImage: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80',
+      fallbackImage: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1280&h=800&q=80',
       unavailableOffsets: [2, 8, 9, 16, 17, 23]
     },
     {
       id: 'refugio-aliso',
       category: 'cabana',
       code: 'R-03',
-      name: { es: 'Refugio Aliso', en: 'Aliso A-Frame' },
+      name: { es: 'Refugio Aliso', en: 'Aliso Cabin' },
       tagline: {
-        es: 'Cabaña A-frame en madera curada con altillo de lectura y fogatero propio.',
-        en: 'Cured-timber A-frame cabin with reading loft and private fire pit.'
+        es: 'Cabaña de madera de dos niveles con altillo de lectura y fogatero propio.',
+        en: 'Two-level timber cabin with reading loft and private stone fire pit.'
       },
       areaM2: 82,
       maxGuests: 3,
@@ -130,8 +131,8 @@ window.SITE_DATA = {
       priceWeekendUSD: 440,
       badge: { es: 'Pet-friendly', en: 'Pet-friendly' },
       description: {
-        es: 'Nuestra cabaña insignia reinterpreta la carpintería alpina en clave andina: cerchas altas en pino patula, piso en roble macizo y una sala que gira en torno a la estufa de hierro fundido. Recibimos perros de compañía con cama propia, cuencos de cerámica y salida directa a un claro privado del bosque.',
-        en: 'Our signature cabin rethinks alpine carpentry for the highlands: soaring pine trusses, solid oak planks, and a living corner anchored by a cast-iron stove. Well-behaved dogs are welcome with their own bed, stoneware bowls, and direct access to a fenced forest clearing.'
+        es: 'Nuestra cabaña insignia combina estructura de pino patula, piso en roble macizo y una sala de doble altura que gira en torno a la estufa de hierro fundido. Recibimos perros de compañía con cama propia, cuencos de cerámica y salida directa a un claro privado del bosque.',
+        en: 'Our signature cabin pairs pine framing, solid oak planks, and a double-height lounge anchored by a cast-iron stove. Well-behaved dogs are welcome with their own bed, stoneware bowls, and direct access to a fenced forest clearing.'
       },
       amenities: {
         es: [
@@ -156,11 +157,11 @@ window.SITE_DATA = {
         en: ['Mountain breakfast and sourdough bread', 'Evening campfire kit', 'Private creek trail access']
       },
       images: [
-        'https://images.unsplash.com/photo-1714410269010-0bef0e8aaa08?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1728649072511-bd946044a63b?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1547561993-9fe9f2af3fd4?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1790429633525-a507d614b80c?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1728649072511-bd946044a63b?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1547561993-9fe9f2af3fd4?auto=format&fit=crop&w=1280&h=800&q=80'
       ],
-      fallbackImage: 'https://images.unsplash.com/photo-1547561993-9fe9f2af3fd4?auto=format&fit=crop&w=1200&q=80',
+      fallbackImage: 'https://images.unsplash.com/photo-1547561993-9fe9f2af3fd4?auto=format&fit=crop&w=1280&h=800&q=80',
       unavailableOffsets: [5, 6, 13, 21, 22]
     },
     {
@@ -207,11 +208,11 @@ window.SITE_DATA = {
         en: ['Private breakfast served at the house daily', 'Reserved cedar sauna circuit', 'Dedicated host via WhatsApp']
       },
       images: [
-        'https://images.unsplash.com/photo-1697807713050-b0e7d00956a2?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1664369210144-90e51ddbbc30?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1713270232684-b63930585172?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1697807713050-b0e7d00956a2?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1664369210144-90e51ddbbc30?auto=format&fit=crop&w=1280&h=800&q=80',
+        'https://images.unsplash.com/photo-1713270232684-b63930585172?auto=format&fit=crop&w=1280&h=800&q=80'
       ],
-      fallbackImage: 'https://images.unsplash.com/photo-1664369210144-90e51ddbbc30?auto=format&fit=crop&w=1200&q=80',
+      fallbackImage: 'https://images.unsplash.com/photo-1664369210144-90e51ddbbc30?auto=format&fit=crop&w=1280&h=800&q=80',
       unavailableOffsets: [1, 7, 14, 15, 27, 28]
     }
   ],
@@ -221,7 +222,7 @@ window.SITE_DATA = {
       id: 'sauna-pozas',
       category: 'bienestar',
       priceUSD: 65,
-      perUnit: { es: 'por pareja · 75 min', en: 'per couple · 75 min' },
+      perUnit: { es: 'por pareja · 75\u00A0min', en: 'per couple · 75\u00A0min' },
       duration: { es: '75 min', en: '75 min' },
       schedule: { es: '09:00 – 19:00', en: '09:00 – 19:00' },
       title: { es: 'Circuito Sauna de Cedro & Agua Fría', en: 'Cedar Sauna & Cold Plunge Circuit' },
@@ -229,27 +230,27 @@ window.SITE_DATA = {
         es: 'Vapor seco aromatizado con eucalipto de la finca, poza de inmersión alimentada por quebrada y té de poleo al salir.',
         en: 'Dry steam scented with estate eucalyptus, a spring-fed cold plunge pool, and warm mountain herbal tea afterwards.'
       },
-      image: 'https://images.unsplash.com/photo-1657803778483-2b289d0f22c3?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1657803778483-2b289d0f22c3?auto=format&fit=crop&w=1120&h=700&q=80'
     },
     {
       id: 'cena-fuego',
       category: 'gastronomia',
       priceUSD: 120,
-      perUnit: { es: 'por pareja · 4 tiempos', en: 'per couple · 4 courses' },
+      perUnit: { es: 'por pareja · 4\u00A0tiempos', en: 'per couple · 4\u00A0courses' },
       duration: { es: '2 h 30 min', en: '2 h 30 min' },
       schedule: { es: '19:30', en: '19:30' },
       title: { es: 'Cena Privada al Fuego de Leña', en: 'Private Wood-Fired Dinner' },
       summary: {
-        es: 'Mesa vestida con velas de cera de abeja en su terraza o en el salón de madera. Menú de estación cocinado en brasa lenta con maridaje.',
-        en: 'Beeswax-lit table set on your deck or inside the wood-paneled dining room. Seasonal four-course menu cooked over slow embers with wine pairing.'
+        es: 'Mesa vestida con velas de cera de abeja en su terraza o en el jardín nocturno. Menú de estación cocinado en brasa lenta con maridaje.',
+        en: 'Beeswax-lit outdoor table set on your deck or beneath the pines. Seasonal four-course menu cooked over slow embers with wine pairing.'
       },
-      image: 'https://images.unsplash.com/photo-1614846967953-d8e56e6082b0?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1680079033073-860e3b9c2094?auto=format&fit=crop&w=1120&h=700&q=80'
     },
     {
       id: 'velada-astronomica',
       category: 'aventura',
       priceUSD: 55,
-      perUnit: { es: 'por pareja · guía local', en: 'per couple · local guide' },
+      perUnit: { es: 'por pareja · guía\u00A0local', en: 'per couple · local\u00A0guide' },
       duration: { es: '90 min', en: '90 min' },
       schedule: { es: '20:45', en: '20:45' },
       title: { es: 'Velada Astronómica & Fogata de Altura', en: 'Stargazing & Highland Fire Pit' },
@@ -257,13 +258,13 @@ window.SITE_DATA = {
         es: 'Observación con telescopio de 8 pulgadas en el mirador sur, baja contaminación lumínica, chocolate amargo al cardamomo y mantas térmicas.',
         en: 'Guided viewing through an 8-inch telescope on the southern ridge, dark-sky corridor, spiced dark chocolate, and wool blankets.'
       },
-      image: 'https://images.unsplash.com/photo-1537165256382-b2a485ca47e6?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1537165256382-b2a485ca47e6?auto=format&fit=crop&w=1120&h=700&q=80'
     },
     {
       id: 'sendero-quebrada',
       category: 'aventura',
       priceUSD: 45,
-      perUnit: { es: 'por pareja · 6 km', en: 'per couple · 6 km' },
+      perUnit: { es: 'por pareja · 6\u00A0km', en: 'per couple · 6\u00A0km' },
       duration: { es: '2 h 45 min', en: '2 h 45 min' },
       schedule: { es: '06:45', en: '06:45' },
       title: { es: 'Sendero de la Quebrada & Aves', en: 'Creek Trail & Birdwatching Walk' },
@@ -271,13 +272,13 @@ window.SITE_DATA = {
         es: 'Recorrido interpretativo al amanecer por 28 hectáreas de bosque secundario junto a un guía ornitólogo. Incluye binoculares y termo de café.',
         en: 'Dawn walk across 28 hectares of secondary cloud forest led by an ornithologist guide. Binoculars and coffee thermos included.'
       },
-      image: 'https://images.unsplash.com/photo-1777067165450-60573b8afd54?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1681267152082-33b3236aaefd?auto=format&fit=crop&w=1120&h=700&q=80'
     },
     {
       id: 'masaje-botanico',
       category: 'bienestar',
       priceUSD: 85,
-      perUnit: { es: 'por persona · 60 min', en: 'per guest · 60 min' },
+      perUnit: { es: 'por persona · 60\u00A0min', en: 'per guest · 60\u00A0min' },
       duration: { es: '60 min', en: '60 min' },
       schedule: { es: '10:00 – 18:00', en: '10:00 – 18:00' },
       title: { es: 'Masaje Botánico de Eucalipto', en: 'Botanical Eucalyptus Massage' },
@@ -285,21 +286,21 @@ window.SITE_DATA = {
         es: 'Terapia descontracturante con aceite tibio prensado en frío, compresas de romero y piedras lisas de río dentro del pabellón de madera.',
         en: 'Deep tissue therapy with warm cold-pressed oils, rosemary compresses, and smooth river stones inside the timber pavilion.'
       },
-      image: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1120&h=700&q=80'
     },
     {
       id: 'traslado-4x4',
       category: 'aventura',
       priceUSD: 95,
-      perUnit: { es: 'por trayecto · hasta 4 pax', en: 'one way · up to 4 guests' },
+      perUnit: { es: 'por trayecto · hasta\u00A04\u00A0pax', en: 'one way · up\u00A0to\u00A04\u00A0guests' },
       duration: { es: '55 min', en: '55 min' },
       schedule: { es: 'A convenir', en: 'On demand' },
       title: { es: 'Traslado Privado 4x4 Aeropuerto', en: 'Private 4x4 Airport Transfer' },
       summary: {
-        es: 'Recogida directa en camioneta doble tracción con conductor local acostumbrado al tramo de montaña y agua con gas en ruta.',
-        en: 'Door-to-door pickup in a 4x4 SUV with a mountain-seasoned local driver and sparkling water for the climb.'
+        es: 'Recogida directa en camioneta doble tracción con conductor local acostumbrado a la vía verde de montaña y agua con gas en ruta.',
+        en: 'Door-to-door pickup in a 4x4 SUV along the cloud-forest climb with a local driver and sparkling water on board.'
       },
-      image: 'https://images.unsplash.com/photo-1636138103626-8057cad9c335?auto=format&fit=crop&w=1000&q=80'
+      image: 'https://images.unsplash.com/photo-1644458729323-9a3b4f99b962?auto=format&fit=crop&w=1120&h=700&q=80'
     }
   ],
 
@@ -307,7 +308,8 @@ window.SITE_DATA = {
     {
       id: 'casa-madre',
       x: 420,
-      y: 270,
+      y: 262,
+      labelPos: 'below',
       elevation: '2.420 m',
       walkTime: { es: 'Punto cero', en: 'Base point' },
       label: { es: 'Casa Madre', en: 'Main House' },
@@ -316,32 +318,34 @@ window.SITE_DATA = {
         es: 'Construcción de 1984 restaurada en tapia y ciprés. Aquí recibimos a cada huésped con aguapanela tibia, guardamos la biblioteca de montaña y encendemos la chimenea común a las cinco.',
         en: 'A restored 1984 rammed-earth and cypress farmhouse. Check-in happens here beside the hearth with hot herbal infusions and our highland book collection.'
       },
-      image: 'https://images.unsplash.com/photo-1614846967953-d8e56e6082b0?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1774612193273-96b6d25a64d7?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'scroll',
       actionTarget: '#el-lugar',
       actionLabel: { es: 'Conocer la historia', en: 'Read our story' }
     },
     {
       id: 'mesa-aliso',
-      x: 505,
-      y: 295,
+      x: 525,
+      y: 300,
+      labelPos: 'below',
       elevation: '2.416 m',
       walkTime: { es: '2 min a pie', en: '2 min walk' },
       label: { es: 'La Mesa', en: 'The Table' },
       kind: { es: 'Comedor de Huerta', en: 'Garden Dining' },
       description: {
-        es: 'Cocina abierta con horno de barro y una sola mesa larga junto al ventanal. Trabajamos con lo que madura cada semana en la vereda.',
+        es: 'Cocina abierta con horno de barro y mesas largas junto al ventanal. Trabajamos con lo que madura cada semana en la vereda.',
         en: 'Open kitchen with a clay wood oven and sunlit oak tables overlooking the valley. Menus follow each week’s harvest.'
       },
-      image: 'https://images.unsplash.com/photo-1672984174312-bd153327150c?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1708077807506-def62f143796?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'scroll',
       actionTarget: '#mesa',
       actionLabel: { es: 'Ver carta estacional', en: 'View seasonal menu' }
     },
     {
       id: 'huerta',
-      x: 585,
-      y: 355,
+      x: 615,
+      y: 372,
+      labelPos: 'below',
       elevation: '2.398 m',
       walkTime: { es: '4 min a pie', en: '4 min walk' },
       label: { es: 'Huerta Orgánica', en: 'Kitchen Garden' },
@@ -350,15 +354,16 @@ window.SITE_DATA = {
         es: 'Bancales elevados de hierbas aromáticas, lechugas de hoja amarga, zanahorias moradas y colmenas que abastecen el desayuno diario.',
         en: 'Raised beds of mountain herbs, bitter greens, heirloom roots, and beehives supplying our morning table.'
       },
-      image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1757838661170-186930ac95db?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'scroll',
       actionTarget: '#sostenibilidad',
       actionLabel: { es: 'Ver prácticas', en: 'Our practices' }
     },
     {
       id: 'sauna-bosque',
-      x: 310,
-      y: 375,
+      x: 295,
+      y: 368,
+      labelPos: 'above',
       elevation: '2.382 m',
       walkTime: { es: '6 min a pie', en: '6 min walk' },
       label: { es: 'Sauna & Pozas', en: 'Sauna & Pools' },
@@ -367,15 +372,16 @@ window.SITE_DATA = {
         es: 'Cabina de sauna en cedro rojo colgada junto a la quebrada. Dos pozas de piedra reciben agua fría directa de la montaña.',
         en: 'Red cedar sauna perched above the creek, paired with two cold-plunge stone pools fed directly by spring water.'
       },
-      image: 'https://images.unsplash.com/photo-1657803778483-2b289d0f22c3?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1736238846962-88ab6d49f5ee?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'scroll',
       actionTarget: '#experiencias',
       actionLabel: { es: 'Reservar circuito', en: 'Book circuit' }
     },
     {
       id: 'mirador-estrellas',
-      x: 690,
-      y: 150,
+      x: 710,
+      y: 138,
+      labelPos: 'above',
       elevation: '2.478 m',
       walkTime: { es: '9 min subida', en: '9 min uphill' },
       label: { es: 'Mirador Sur', en: 'South Overlook' },
@@ -384,58 +390,79 @@ window.SITE_DATA = {
         es: 'El punto más alto de la reserva. Despejado hacia el oriente para ver salir la niebla sobre el valle y hacia el sur para cielo nocturno.',
         en: 'The highest clearing on the reserve. Unobstructed views east for rising mist and south for dark-sky observing.'
       },
-      image: 'https://images.unsplash.com/photo-1537165256382-b2a485ca47e6?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1561207679-d77c9cbc86e7?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'scroll',
       actionTarget: '#experiencias',
       actionLabel: { es: 'Ver velada nocturna', en: 'See stargazing' }
     },
     {
       id: 'sector-domos',
-      x: 245,
-      y: 190,
+      x: 205,
+      y: 165,
+      labelPos: 'above',
       elevation: '2.444 m',
       walkTime: { es: '5 min a pie', en: '5 min walk' },
-      label: { es: 'Domo Niebla', en: 'Niebla Dome' },
+      label: { es: 'R-01 Domo Niebla', en: 'R-01 Niebla Dome' },
       kind: { es: 'Refugio R-01 · 54 m²', en: 'Retreat R-01 · 54 m²' },
       description: {
-        es: 'Emplazado en el claro noroccidental para recibir el último sol de la tarde entre pinos altos. Privacidad garantizada por 45 metros de bosque.',
+        es: 'Emplazado en el claro noroccidental para recibir el último sol de la tarde entre pinos altos. Separado 45 metros de los demás refugios.',
         en: 'Set on a northwestern clearing to catch late afternoon light through tall pines, buffered by 45 meters of untouched trees.'
       },
-      image: 'https://images.unsplash.com/photo-1638939674935-02c70476ea20?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1432817495152-77aa949fb1e2?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'room',
       actionTarget: 'domo-niebla',
       actionLabel: { es: 'Ver Domo Niebla', en: 'View Niebla Dome' }
     },
     {
       id: 'sector-pabellon',
-      x: 560,
-      y: 195,
+      x: 545,
+      y: 170,
+      labelPos: 'above',
       elevation: '2.435 m',
       walkTime: { es: '6 min a pie', en: '6 min walk' },
-      label: { es: 'Pabellón Cedro', en: 'Cedro Pavilion' },
+      label: { es: 'R-02 Pabellón Cedro', en: 'R-02 Cedro Pavilion' },
       kind: { es: 'Refugio R-02 · 68 m²', en: 'Retreat R-02 · 68 m²' },
       description: {
         es: 'Muros de vidrio en medio del cipresal. Su tina de cedro queda resguardada del viento por una ladera cubierta de helechos.',
         en: 'Glass-walled retreat among cypress trunks, with its cedar soaking tub sheltered by a fern-covered hillside.'
       },
-      image: 'https://images.unsplash.com/photo-1568707126892-99e6470ce9bf?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1645242075656-e4e435b7a5f5?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'room',
       actionTarget: 'pabellon-cedro',
       actionLabel: { es: 'Ver Pabellón Cedro', en: 'View Cedro Pavilion' }
     },
     {
+      id: 'sector-refugio-aliso',
+      x: 365,
+      y: 138,
+      labelPos: 'above',
+      elevation: '2.448 m',
+      walkTime: { es: '5 min a pie', en: '5 min walk' },
+      label: { es: 'R-03 Refugio Aliso', en: 'R-03 Aliso Cabin' },
+      kind: { es: 'Refugio R-03 · 82 m²', en: 'Retreat R-03 · 82 m²' },
+      description: {
+        es: 'Cabaña de madera de dos niveles en medio de un claro soleado, con acceso directo a la vereda para huéspedes que viajan con perro.',
+        en: 'Two-level timber cabin in a sheltered clearing with direct trail access suited for guests traveling with a dog.'
+      },
+      image: 'https://images.unsplash.com/photo-1714410269010-0bef0e8aaa08?auto=format&fit=crop&w=800&h=500&q=80',
+      actionType: 'room',
+      actionTarget: 'refugio-aliso',
+      actionLabel: { es: 'Ver Refugio Aliso', en: 'View Aliso Cabin' }
+    },
+    {
       id: 'sector-casa-mirador',
-      x: 725,
-      y: 310,
+      x: 745,
+      y: 295,
+      labelPos: 'below',
       elevation: '2.452 m',
       walkTime: { es: '8 min a pie', en: '8 min walk' },
-      label: { es: 'Casa del Mirador', en: 'Mirador House' },
+      label: { es: 'R-04 Casa del Mirador', en: 'R-04 Mirador House' },
       kind: { es: 'Residencia R-04 · 124 m²', en: 'Residence R-04 · 124 m²' },
       description: {
-        es: 'Nuestra propiedad más aislada, con vista franca al cañón y sendero directo al mirador sur. Ideal para familias pequeñas o dos parejas.',
+        es: 'Nuestra propiedad más apartada, con vista abierta al cañón y sendero directo al mirador sur. Ideal para familias pequeñas o dos parejas.',
         en: 'Our most secluded house overlooking the canyon with a private spur to the overlook. Ideal for small families or two couples.'
       },
-      image: 'https://images.unsplash.com/photo-1697807713050-b0e7d00956a2?auto=format&fit=crop&w=700&q=80',
+      image: 'https://images.unsplash.com/photo-1634212926610-d9202def3a21?auto=format&fit=crop&w=800&h=500&q=80',
       actionType: 'room',
       actionTarget: 'casa-del-mirador',
       actionLabel: { es: 'Ver Casa del Mirador', en: 'View Mirador House' }
@@ -453,7 +480,7 @@ window.SITE_DATA = {
         en: 'Nine degrees outside, twenty-two beside the glass. Your morning starts with creek water and a wooden basket at the door: warm sourdough, cultured butter, and freshly ground single-origin coffee.'
       },
       metric: { es: '9°C · humedad 82%', en: '9°C · 82% humidity' },
-      image: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=1200&q=80'
+      image: 'https://images.unsplash.com/photo-1652067871299-0287c2bb881b?auto=format&fit=crop&w=1200&h=750&q=80'
     },
     {
       id: 'trail',
@@ -461,11 +488,11 @@ window.SITE_DATA = {
       label: { es: 'Sendero', en: 'Trail' },
       title: { es: 'Bajo la copa de los alisos', en: 'Under the alder canopy' },
       copy: {
-        es: 'Con botas prestadas en Casa Madre, el camino desciende hacia el corredor de musgos y orquídeas nativas. No hay señales luminosas ni rutas forzadas: solo piedra seca, aire frío y tres miradores de madera.',
-        en: 'With boots borrowed from Casa Madre, the trail winds down into mosses and wild orchids. No loud signage or crowded loops—only dry stone paths, crisp air, and three timber benches.'
+        es: 'Con botas prestadas en Casa Madre, el camino desciende hacia el corredor de musgos y orquídeas nativas. Solo piedra seca, aire frío y tres bancas de madera frente a la quebrada.',
+        en: 'With boots borrowed from Casa Madre, the trail winds down into mosses and wild orchids. Only dry stone paths, crisp air, and three timber benches by the creek.'
       },
       metric: { es: '6 km · dificultad baja', en: '6 km · easy grade' },
-      image: 'https://images.unsplash.com/photo-1777067165450-60573b8afd54?auto=format&fit=crop&w=1200&q=80'
+      image: 'https://images.unsplash.com/photo-1592593210599-492c25d93ef9?auto=format&fit=crop&w=1200&h=750&q=80'
     },
     {
       id: 'lunch',
@@ -477,7 +504,7 @@ window.SITE_DATA = {
         en: 'Across the glass dining hall arrive direct, unhurried plates: trout smoked over orangewood, blistered carrots glazed with forest honey, and chilled mineral white wine.'
       },
       metric: { es: 'Km 0 · huerta propia', en: 'Zero-km garden' },
-      image: 'https://images.unsplash.com/photo-1672984174312-bd153327150c?auto=format&fit=crop&w=1200&q=80'
+      image: 'https://images.unsplash.com/photo-1672984174312-bd153327150c?auto=format&fit=crop&w=1200&h=750&q=80'
     },
     {
       id: 'thermal',
@@ -489,7 +516,7 @@ window.SITE_DATA = {
         en: 'As light drops to slate blue, the sauna stove and outdoor tubs reach full heat. Eucalyptus steam, cold spring water, and a quiet walk back beneath the lanterns.'
       },
       metric: { es: 'Sauna 80°C · poza 11°C', en: 'Sauna 80°C · plunge 11°C' },
-      image: 'https://images.unsplash.com/photo-1713270232684-b63930585172?auto=format&fit=crop&w=1200&q=80'
+      image: 'https://images.unsplash.com/photo-1648598074688-827c4fb127f6?auto=format&fit=crop&w=1200&h=750&q=80'
     },
     {
       id: 'night',
@@ -497,11 +524,11 @@ window.SITE_DATA = {
       label: { es: 'Fogata', en: 'Fire pit' },
       title: { es: 'Cielo despejado sobre el valle', en: 'Clear skies over the ridge' },
       copy: {
-        es: 'Apagamos las luces de sendero a las diez y media. Alrededor del fuego de roble solo queda el chasquido de la brasa, una manta gruesa sobre las rodillas y el cielo austral en silencio.',
+        es: 'Apagamos las luces de sendero a las diez y media. Alrededor del fuego de roble queda el chasquido de la brasa, una manta gruesa sobre las rodillas y el cielo despejado de la cordillera.',
         en: 'Path lanterns dim at half past ten. Around the oak fire stays only the crackle of embers, wool across your knees, and an unlit sky stretched from ridge to ridge.'
       },
-      metric: { es: 'Cielo Bortle 3 · silencio 22:30', en: 'Bortle 3 sky · quiet 22:30' },
-      image: 'https://images.unsplash.com/photo-1537165256382-b2a485ca47e6?auto=format&fit=crop&w=1200&q=80'
+      metric: { es: 'Cielo Bortle 3 · descanso 22:30', en: 'Bortle 3 sky · quiet 22:30' },
+      image: 'https://images.unsplash.com/photo-1702750722257-6bc38db1267a?auto=format&fit=crop&w=1200&h=750&q=80'
     }
   ],
 
@@ -509,7 +536,7 @@ window.SITE_DATA = {
     desayuno: {
       label: { es: 'Desayuno de Montaña', en: 'Mountain Breakfast' },
       hours: '07:00 – 11:00',
-      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&h=750&q=80',
       caption: {
         es: 'Panadería fermentada 36 horas en horno de piedra.',
         en: 'Sourdough naturally fermented for 36 hours in our stone oven.'
@@ -540,7 +567,7 @@ window.SITE_DATA = {
     almuerzo: {
       label: { es: 'Almuerzo de Huerta', en: 'Garden Lunch' },
       hours: '12:30 – 15:30',
-      image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&h=750&q=80',
       caption: {
         es: 'Vegetales cosechados dos horas antes del servicio.',
         en: 'Greens and roots pulled from the soil two hours before lunch.'
@@ -571,7 +598,7 @@ window.SITE_DATA = {
     cena: {
       label: { es: 'Cena al Fuego', en: 'Fire-Cooked Dinner' },
       hours: '18:30 – 21:30',
-      image: 'https://images.unsplash.com/photo-1672984174312-bd153327150c?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1690983322857-0811d47fedfc?auto=format&fit=crop&w=1000&h=750&q=80',
       caption: {
         es: 'Brasa lenta de roble y cocciones sin prisa.',
         en: 'Slow oak embers and unhurried evening cooking.'
@@ -602,7 +629,7 @@ window.SITE_DATA = {
     cava: {
       label: { es: 'Cava & Botánica', en: 'Cellar & Botanicals' },
       hours: '16:00 – 22:30',
-      image: 'https://images.unsplash.com/photo-1614846967953-d8e56e6082b0?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1557918630-5753f944dc6c?auto=format&fit=crop&w=1000&h=750&q=80',
       caption: {
         es: 'Vinos de baja intervención e infusiones cosechadas al borde del sendero.',
         en: 'Low-intervention wines and wild infusions gathered along the path.'
@@ -637,95 +664,95 @@ window.SITE_DATA = {
       id: 'g1',
       category: 'naturaleza',
       span: 'wide',
-      image: 'https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&fit=crop&w=1200&q=80',
-      caption: { es: 'Corredor de niebla a las 06:40 frente a los refugios altos.', en: 'Morning cloud line at 06:40 across the upper ridge.' }
+      image: 'https://images.unsplash.com/photo-1494376877685-d3d2559d4f82?auto=format&fit=crop&w=1400&h=780&q=80',
+      caption: { es: 'Niebla matinal sobre la ladera oriental a las 06:40.', en: 'Morning fog drifting across the eastern ridge at 06:40.' }
     },
     {
       id: 'g2',
       category: 'refugios',
-      span: 'tall',
-      image: 'https://images.unsplash.com/photo-1568707126892-99e6470ce9bf?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Pabellón Cedro encendido al caer la tarde.', en: 'Cedro Pavilion lit softly at dusk.' }
+      span: 'normal',
+      image: 'https://images.unsplash.com/photo-1723663561534-9b129f182785?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Estructura de madera rodeada de pinos altos.', en: 'Timber cabin framed by tall pines.' }
     },
     {
       id: 'g3',
       category: 'bienestar',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1657803778483-2b289d0f22c3?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Sauna seco de cedro rojo orientado hacia la quebrada.', en: 'Dry red-cedar sauna facing the creek canyon.' }
+      image: 'https://images.unsplash.com/photo-1736238846672-eff04aa9054e?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Deck exterior junto al sauna al caer la tarde.', en: 'Outdoor deck beside the sauna at dusk.' }
     },
     {
       id: 'g4',
       category: 'mesa',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1729890161985-ebb81978908d?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Cava privada con velas de cera de abeja.', en: 'Candlelit private table beside the stone cellar.' }
+      image: 'https://images.unsplash.com/photo-1638366173899-d94a70a10c9d?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Vino tinto y luz de vela sobre madera maciza.', en: 'Red wine and candlelight over solid oak.' }
     },
     {
       id: 'g5',
       category: 'refugios',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1728649072511-bd946044a63b?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Estufa de hierro fundido en Refugio Aliso.', en: 'Cast-iron wood stove inside Aliso A-Frame.' }
+      image: 'https://images.unsplash.com/photo-1583949465431-df3a60213db2?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Dormitorio de madera curada con vista al bosque.', en: 'Warm timber bedroom looking out to the trees.' }
     },
     {
       id: 'g6',
-      category: 'bienestar',
+      category: 'naturaleza',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1713270232684-b63930585172?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Tina de cedro al aire libre rodeada de bosque húmedo.', en: 'Outdoor cedar soaking tub nestled in the damp forest.' }
+      image: 'https://images.unsplash.com/photo-1776961649569-fdcc17de924a?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Quebrada y vegetación húmeda en el sector bajo.', en: 'Forest creek and mossy banks along the lower loop.' }
     },
     {
       id: 'g7',
       category: 'mesa',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Pan de masa madre horneado cada mañana.', en: 'Country sourdough pulled warm from the oven.' }
+      image: 'https://images.unsplash.com/photo-1707578888359-b7a9e89e5839?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Café filtrado a mano cada mañana en la finca.', en: 'Hand-poured coffee brewed each morning on site.' }
     },
     {
       id: 'g8',
       category: 'naturaleza',
       span: 'normal',
-      image: 'https://images.unsplash.com/photo-1537165256382-b2a485ca47e6?auto=format&fit=crop&w=1000&q=80',
-      caption: { es: 'Cielo despejado entre pinos desde el mirador sur.', en: 'Clear starry skies above the pines from the south ridge.' }
+      image: 'https://images.unsplash.com/photo-1663044041892-1d3f9d3dbf14?auto=format&fit=crop&w=960&h=720&q=80',
+      caption: { es: 'Fogata nocturna bajo cielo despejado en el mirador.', en: 'Night campfire beneath clear skies at the ridge.' }
     }
   ],
 
   reviews: [
     {
-      author: 'Camila & Andrés Restrepo',
+      author: 'Julián Ocampo y Sara Mejía',
       origin: { es: 'Bogotá · Pabellón Cedro', en: 'Bogotá · Cedro Pavilion' },
       date: { es: 'Noviembre 2026', en: 'November 2026' },
       quote: {
-        es: 'No pusimos alarma en tres días. El sonido real de la quebrada, el pan todavía caliente en la puerta a las ocho y la ausencia de televisores hacen que dos noches rindan como una semana completa.',
-        en: 'We never set an alarm for three days. The sound of the creek, warm bread left on the porch at eight, and no screens anywhere made two nights feel like a full week.'
+        es: 'No pusimos alarma en tres días. El agua de la quebrada, el pan todavía caliente en la puerta a las ocho y no tener pantallas en el cuarto hicieron que el fin de semana rindiera el doble.',
+        en: 'We never set an alarm for three days. The creek outside, warm bread left on the porch at eight, and no screens inside made the weekend stretch much further.'
       }
     },
     {
-      author: 'Mariana Echeverri',
-      origin: { es: 'Medellín · Refugio Aliso', en: 'Medellín · Aliso A-Frame' },
-      date: { es: 'Octubre 2026', en: 'October 2026' },
-      quote: {
-        es: 'Viajamos con nuestra labrador y casi siempre nos cuesta encontrar lugares cuidados que acepten perros sin sentirse improvisados. Aquí tenían su cama de lona, toalla seca y un sendero tranquilo junto a la cabaña.',
-        en: 'We travel with our lab and rarely find thoughtful hotels that truly welcome dogs. Here she had a canvas bed, drying towel, and a quiet forest patch right outside the cabin.'
-      }
-    },
-    {
-      author: 'Henrik & Sofia Lind',
-      origin: { es: 'Copenhague · Casa del Mirador', en: 'Copenhagen · Mirador House' },
-      date: { es: 'Septiembre 2026', en: 'September 2026' },
-      quote: {
-        es: 'Lo más memorable fue la cocina sin pretensiones y la temperatura exacta del sauna al atardecer. Todo funciona con discreción, sin exceso de decoración ni discursos forzados.',
-        en: 'What stayed with us was the honest cooking and the cedar sauna at dusk. Everything runs quietly, without forced luxury or cluttered decor.'
-      }
-    },
-    {
-      author: 'Daniela Montoya',
-      origin: { es: 'Cali · Domo Niebla', en: 'Cali · Niebla Dome' },
+      author: 'Lina María Salazar',
+      origin: { es: 'Medellín · Refugio Aliso', en: 'Medellín · Aliso Cabin' },
       date: { es: 'Agosto 2026', en: 'August 2026' },
       quote: {
-        es: 'Reservamos por nuestro aniversario pensando en pasar frío y nos sorprendió lo bien aislado que está el domo. Ver despejarse el cielo con el telescopio del deck después de la cena fue el punto alto del viaje.',
-        en: 'We booked for our anniversary expecting chilly nights, yet the dome stayed wonderfully warm. Watching the ridge clear through the deck telescope after dinner was the highlight.'
+        es: 'Viajamos con nuestro criollo y cuesta encontrar sitios cuidados que reciban perros sin improvisar. Aquí había cama de lona, toalla seca y un sendero tranquilo junto a la cabaña.',
+        en: 'We travel with our rescue dog and rarely find thoughtful hotels that truly welcome pets. Here he had a canvas bed, drying towel, and a quiet forest path outside the cabin.'
+      }
+    },
+    {
+      author: 'Beatriz y Klaus Weber',
+      origin: { es: 'Pereira · Pabellón Cedro', en: 'Pereira · Cedro Pavilion' },
+      date: { es: 'Junio 2026', en: 'June 2026' },
+      quote: {
+        es: 'Lo mejor fue la trucha ahumada del almuerzo y llegar al sauna justo antes de que cayera la lluvia. Todo funciona con calma y la atención por WhatsApp resuelve sin invadir.',
+        en: 'The highlight was the smoked trout at lunch and stepping into the cedar sauna just before the rain rolled in. Everything runs calmly and the host team stays attentive without hovering.'
+      }
+    },
+    {
+      author: 'Tomás Arango',
+      origin: { es: 'Cali · Domo Niebla', en: 'Cali · Niebla Dome' },
+      date: { es: 'Marzo 2026', en: 'March 2026' },
+      quote: {
+        es: 'Fuimos por cumpleaños pensando en pasar frío y nos sorprendió lo bien sellado que está el domo. Cuando despejó cerca de las diez sacamos el telescopio y la fogata ya estaba lista.',
+        en: 'We booked for a birthday expecting chilly nights, yet the dome stayed genuinely warm. When clouds broke near ten, we took out the telescope beside a ready fire.'
       }
     }
   ],
@@ -749,7 +776,7 @@ window.SITE_DATA = {
       q: { es: '¿Aceptan mascotas en todos los refugios?', en: 'Are pets welcome in all retreats?' },
       a: {
         es: 'Recibimos perros de compañía en Refugio Aliso y Casa del Mirador, sin límite rígido de tamaño pero con previa notificación en la reserva. El suplemento de limpieza botánica es único por estadía e incluye cama, cuencos y toalla de secado.',
-        en: 'Dogs are welcome in Aliso A-Frame and Mirador House with advance notice. A one-time botanical cleaning note applies and includes a dog bed, stoneware bowls, and drying towel.'
+        en: 'Dogs are welcome in Aliso Cabin and Mirador House with advance notice. A one-time botanical cleaning note applies and includes a dog bed, stoneware bowls, and drying towel.'
       }
     },
     {
@@ -776,8 +803,8 @@ window.SITE_DATA = {
     {
       q: { es: '¿El lugar es apto para niños?', en: 'Are children welcome?' },
       a: {
-        es: 'Domo Niebla y Pabellón Cedro están diseñados exclusivamente para parejas adultas para resguardar el silencio del sector norte. Refugio Aliso y Casa del Mirador reciben familias con niños mayores de 6 años.',
-        en: 'Niebla Dome and Cedro Pavilion are reserved for adults to preserve quiet along the northern ridge. Aliso A-Frame and Mirador House welcome families with children aged 6 and older.'
+        es: 'Domo Niebla y Pabellón Cedro están diseñados exclusivamente para parejas adultas para cuidar la calma del sector norte. Refugio Aliso y Casa del Mirador reciben familias con niños mayores de 6 años.',
+        en: 'Niebla Dome and Cedro Pavilion are reserved for adults to keep the northern ridge peaceful. Aliso Cabin and Mirador House welcome families with children aged 6 and older.'
       }
     }
   ],
@@ -849,12 +876,12 @@ window.SITE_DATA = {
       title: { es: 'Aviso de Privacidad y Uso Demostrativo', en: 'Privacy Notice & Demo Terms' },
       body: {
         es: [
-          'Este sitio web opera como una pieza de portafolio y demostración de marca blanca diseñada para hoteles boutique y proyectos de glamping.',
+          'Este sitio web es una demo de portafolio diseñada por CreativStudio para hoteles boutique y proyectos de glamping.',
           'Los datos introducidos en el simulador de reservas, el configurador de bonos de regalo y el formulario de boletín permanecen únicamente en su navegador local (sin transmisión a servidores externos ni cobros bancarios reales).',
           'En un entorno productivo, este formulario se conecta de manera segura al PMS/motor de reservas del alojamiento (Cloudbeds, Little Hotelier, Amenitiz o pasarela Wompi / Stripe) cumpliendo con la normativa local de protección de datos.'
         ],
         en: [
-          'This website is a white-label portfolio showcase built for boutique hotels and luxury glamping properties.',
+          'This website is a portfolio demo designed by CreativStudio for boutique hotels and luxury glamping properties.',
           'Information entered in the booking flow, gift voucher configurator, and newsletter signup stays strictly in your local browser—no data is transmitted to external servers and no real payments are processed.',
           'In production deployment, these forms wire directly into your property management system or payment gateway (Cloudbeds, Little Hotelier, Amenitiz, Stripe, or local processors) under regional data-protection compliance.'
         ]
@@ -864,16 +891,16 @@ window.SITE_DATA = {
       title: { es: 'Carta de Conservación y Sostenibilidad', en: 'Conservation & Sustainability Charter' },
       body: {
         es: [
-          'Energía: el 82% de la demanda eléctrica diurna proviene de arreglos fotovoltaicos discretos instalados en el techo técnico de Casa Madre, con baterías de respaldo de bajo ruido.',
+          'Energía: contamos con paneles solares en zonas comunes y el techo técnico de Casa Madre, apoyados con bancos de baterías de bajo ruido.',
           'Agua: captamos agua de lluvia para riego de huerta y filtramos el agua gris mediante humedales artificiales sembrados con juncos nativos antes de su retorno al terreno.',
           'Reforestación: por cada reserva confirmada plantamos un aliso o roble nativo dentro del corredor biológico de la vereda en jornada semestral con vecinos del sector.',
-          'Economía local: el 94% de nuestros insumos frescos provienen de fincas a menos de 25 kilómetros de distancia.'
+          'Economía local: compramos hortalizas, quesos, trucha y panadería de masa madre directamente a fincas y talleres vecinos de la vereda.'
         ],
         en: [
-          'Energy: 82% of daytime electricity is generated by discreet rooftop solar arrays on our service building, paired with quiet battery storage.',
+          'Energy: rooftop solar panels power our shared spaces and service building, supported by quiet battery storage.',
           'Water: rainwater feeds our kitchen garden, and greywater passes through constructed reed wetlands before returning cleanly to the watershed.',
           'Reforestation: for every completed stay we plant one native alder or oak tree in the local biological corridor alongside neighboring farmers.',
-          'Local economy: 94% of fresh pantry ingredients are sourced from farms within 25 kilometers of the property.'
+          'Local economy: vegetables, cheeses, trout, and sourdough inputs are bought directly from neighboring highland farms and bakeries.'
         ]
       }
     }

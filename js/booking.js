@@ -42,25 +42,31 @@
         app.state.checkIn = addDays(today, 6);
         app.state.checkOut = addDays(today, 8);
       }
+      // Abrir siempre el calendario en el mes de la fecha de entrada seleccionada
+      this.viewMonth = new Date(app.state.checkIn.getFullYear(), app.state.checkIn.getMonth(), 1);
 
       this.syncHeroDates();
       this.bindEvents();
       this.render();
     },
 
+    formatShortDate(date) {
+      if (!date) return '—';
+      const locale = this.app.state.lang === 'es' ? 'es-CO' : 'en-US';
+      return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(date).replace(/\./g, '');
+    },
+
     syncHeroDates() {
-      const ci = document.getElementById('qbCheckIn');
-      const co = document.getElementById('qbCheckOut');
+      const ciBtn = document.getElementById('qbCheckInBtn');
+      const coBtn = document.getElementById('qbCheckOutBtn');
       const guests = document.getElementById('qbGuests');
       const stay = document.getElementById('qbStay');
-      if (ci) {
-        ci.min = isoDate(this.today);
-        ci.value = isoDate(this.app.state.checkIn);
-      }
-      if (co) {
-        co.min = isoDate(addDays(this.app.state.checkIn, 1));
-        co.value = isoDate(this.app.state.checkOut);
-      }
+      if (ciBtn) ciBtn.textContent = this.formatShortDate(this.app.state.checkIn);
+      if (coBtn) coBtn.textContent = this.formatShortDate(this.app.state.checkOut);
       if (guests) guests.value = String(this.app.state.guests);
       if (stay) stay.value = this.app.state.selectedRoomId;
     },
@@ -70,35 +76,26 @@
       if (quickForm) {
         quickForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const ciVal = parseISO(document.getElementById('qbCheckIn').value);
-          const coVal = parseISO(document.getElementById('qbCheckOut').value);
           const guestsVal = Number(document.getElementById('qbGuests').value) || 2;
           const roomVal = document.getElementById('qbStay').value;
-
-          if (ciVal && coVal && coVal > ciVal) {
-            this.app.state.checkIn = ciVal;
-            this.app.state.checkOut = coVal;
-            this.viewMonth = new Date(ciVal.getFullYear(), ciVal.getMonth(), 1);
-          }
           this.app.state.guests = guestsVal;
           if (roomVal) this.app.state.selectedRoomId = roomVal;
           this.open(1);
         });
+      }
 
-        const ciEl = document.getElementById('qbCheckIn');
-        const coEl = document.getElementById('qbCheckOut');
-        if (ciEl && coEl) {
-          ciEl.addEventListener('change', () => {
-            const ci = parseISO(ciEl.value);
-            if (!ci) return;
-            coEl.min = isoDate(addDays(ci, 1));
-            const co = parseISO(coEl.value);
-            if (!co || co <= ci) {
-              coEl.value = isoDate(addDays(ci, 2));
-            }
+      ['qbCheckInBtn', 'qbCheckOutBtn'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const roomVal = document.getElementById('qbStay').value;
+            const guestsVal = Number(document.getElementById('qbGuests').value) || 2;
+            this.app.state.guests = guestsVal;
+            if (roomVal) this.app.state.selectedRoomId = roomVal;
+            this.open(1);
           });
         }
-      }
+      });
 
       const guestsSelect = document.getElementById('bookingGuests');
       if (guestsSelect) {
@@ -152,6 +149,9 @@
       const room = this.getSelectedRoom();
       if (this.app.state.guests > room.maxGuests) {
         this.app.state.guests = room.maxGuests;
+      }
+      if (this.app.state.checkIn) {
+        this.viewMonth = new Date(this.app.state.checkIn.getFullYear(), this.app.state.checkIn.getMonth(), 1);
       }
       this.step = step;
       this.render();
@@ -461,6 +461,7 @@
         <div class="summary-divider"></div>
         <div class="summary-row summary-total"><span>${this.app.t('bookTotal')}</span><strong>${this.app.formatPrice(calc.totalUSD)}</strong></div>
         <div class="summary-deposit"><span>${this.app.t('bookDeposit')}</span><strong>${this.app.formatPrice(calc.depositUSD)}</strong></div>
+        <p class="summary-tax-note">${this.app.t('bookTaxNote')}</p>
 
         <div class="promo-box">
           <label for="promoInput">${this.app.t('bookPromoLabel')}</label>

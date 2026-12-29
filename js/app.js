@@ -50,6 +50,8 @@
       setTimeout(() => el.remove(), 3400);
     },
 
+    lastOpener: null,
+
     init() {
       this.hydrateBrandConfig();
       this.bindGlobalEvents();
@@ -61,6 +63,8 @@
 
     hydrateBrandConfig() {
       const cfg = window.BRAND_CONFIG;
+      document.getElementById('currencySelect').value = this.state.currency;
+      document.getElementById('currencySelectMobile').value = this.state.currency;
       document.getElementById('headerTemp').textContent = `${cfg.weatherSnapshot.tempC}°C`;
       document.getElementById('heroCoords').textContent = cfg.coordinates.label;
       document.getElementById('faqCoordsVal').textContent = cfg.coordinates.label;
@@ -69,8 +73,9 @@
       document.getElementById('footerEmail').href = `mailto:${cfg.contact.email}`;
       document.getElementById('footerPhone').textContent = cfg.contact.phoneDisplay;
       document.getElementById('footerPhone').href = `tel:${cfg.contact.phoneHref}`;
-      document.getElementById('footerIg').textContent = cfg.contact.instagram;
-      document.getElementById('footerCopyright').textContent = `© ${cfg.year} ${cfg.legalName}`;
+      const igEl = document.getElementById('footerIg');
+      igEl.textContent = cfg.contact.instagram;
+      igEl.href = cfg.contact.instagramUrl;
       document.getElementById('conciergeFab').href = `https://wa.me/${cfg.contact.whatsappNumber}?text=${encodeURIComponent('Hola ALISO, me gustaría recibir orientación sobre una estadía.')}`;
     },
 
@@ -95,6 +100,7 @@
       document.getElementById('footerAddress').textContent = lang === 'es'
         ? window.BRAND_CONFIG.locationShortEs
         : window.BRAND_CONFIG.locationShortEn;
+      document.getElementById('footerCopyright').textContent = `© ${window.BRAND_CONFIG.year} ${lang === 'es' ? window.BRAND_CONFIG.legalName : window.BRAND_CONFIG.legalNameEn}`;
 
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.lang === lang);
@@ -308,15 +314,32 @@
         dot.setAttribute('cy', h.y);
         dot.setAttribute('r', '7');
 
+        const label = h.label[lang];
+        const estWidth = Math.max(58, Math.round(label.length * 6.5 + 14));
+        const pos = h.labelPos === 'below' ? 27 : -17;
+        const rectY = h.labelPos === 'below' ? 15 : -29;
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', String(h.x - estWidth / 2));
+        rect.setAttribute('y', String(h.y + rectY));
+        rect.setAttribute('width', String(estWidth));
+        rect.setAttribute('height', '17');
+        rect.setAttribute('rx', '2');
+        rect.setAttribute('fill', '#EAE2D3');
+        rect.setAttribute('fill-opacity', '0.94');
+        rect.setAttribute('stroke', isActive ? '#9F5C3B' : '#8C806D');
+        rect.setAttribute('stroke-width', isActive ? '0.9' : '0.45');
+        rect.setAttribute('stroke-opacity', isActive ? '0.85' : '0.35');
+
         const text = document.createElementNS(ns, 'text');
-        const labelX = h.x > 640 ? h.x - 12 : h.x + 13;
-        text.setAttribute('x', labelX);
-        text.setAttribute('y', h.y + 4);
-        if (h.x > 640) text.setAttribute('text-anchor', 'end');
-        text.textContent = h.label[lang];
+        text.setAttribute('x', String(h.x));
+        text.setAttribute('y', String(h.y + pos));
+        text.setAttribute('text-anchor', 'middle');
+        text.textContent = label;
 
         g.appendChild(ring);
         g.appendChild(dot);
+        g.appendChild(rect);
         g.appendChild(text);
 
         const activate = () => {
@@ -558,11 +581,13 @@
     openLightbox() {
       const list = this.getFilteredGallery();
       if (!list.length) return;
-      const item = list[this.state.lightboxIndex % list.length];
-      document.getElementById('lightboxImg').src = item.image;
-      document.getElementById('lightboxImg').alt = item.caption[this.state.lang];
-      document.getElementById('lightboxCaption').textContent = item.caption[this.state.lang];
       this.openModal('lightboxModal');
+      const item = list[this.state.lightboxIndex % list.length];
+      const img = document.getElementById('lightboxImg');
+      img.src = item.image;
+      img.alt = item.caption[this.state.lang];
+      img.hidden = false;
+      document.getElementById('lightboxCaption').textContent = item.caption[this.state.lang];
     },
 
     stepLightbox(dir) {
@@ -570,8 +595,10 @@
       if (!list.length) return;
       this.state.lightboxIndex = (this.state.lightboxIndex + dir + list.length) % list.length;
       const item = list[this.state.lightboxIndex];
-      document.getElementById('lightboxImg').src = item.image;
-      document.getElementById('lightboxImg').alt = item.caption[this.state.lang];
+      const img = document.getElementById('lightboxImg');
+      img.hidden = false;
+      img.src = item.image;
+      img.alt = item.caption[this.state.lang];
       document.getElementById('lightboxCaption').textContent = item.caption[this.state.lang];
     },
 
@@ -582,8 +609,9 @@
       const fromVal = document.getElementById('giftFrom').value.trim();
       const noteVal = document.getElementById('giftNote').value.trim();
 
-      document.getElementById('voucherRecipient').textContent = forVal || (lang === 'es' ? 'Valentina & Martín' : 'Elena & Mateo');
-      document.getElementById('voucherFromText').textContent = `${lang === 'es' ? 'De' : 'From'}: ${fromVal || (lang === 'es' ? 'Tu familia' : 'Your family')}`;
+      document.getElementById('voucherRecipient').textContent = forVal || (lang === 'es' ? 'Paula y Nicolás' : 'Paula & Nicolás');
+      const fromDisplay = fromVal || (lang === 'es' ? 'Tu\u00A0familia' : 'Your\u00A0family');
+      document.getElementById('voucherFromText').textContent = `${lang === 'es' ? 'De:' : 'From:'}\u00A0${fromDisplay.replace(/\s+/g, '\u00A0')}`;
       document.getElementById('voucherNoteText').textContent = noteVal || this.t('giftNotePlaceholder');
       document.getElementById('voucherAmount').textContent = this.formatPrice(this.state.giftAmountUSD);
     },
@@ -635,20 +663,33 @@
 
     /* ---------------- MODALES ---------------- */
     openModal(id) {
-      this.closeAllModals();
+      this.lastOpener = document.activeElement;
+      this.closeAllModals(true);
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.add('is-open');
       el.setAttribute('aria-hidden', 'false');
       document.body.classList.add('modal-open');
+      const closeBtn = el.querySelector('.modal-close, .lightbox-close');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
     },
 
-    closeAllModals() {
+    closeAllModals(keepFocus = false) {
+      let closedAny = false;
       document.querySelectorAll('.overlay.is-open').forEach((el) => {
         el.classList.remove('is-open');
         el.setAttribute('aria-hidden', 'true');
+        closedAny = true;
       });
+      const lbImg = document.getElementById('lightboxImg');
+      if (lbImg && !keepFocus) {
+        lbImg.removeAttribute('src');
+        lbImg.hidden = true;
+      }
       document.body.classList.remove('modal-open');
+      if (!keepFocus && closedAny && this.lastOpener && typeof this.lastOpener.focus === 'function') {
+        this.lastOpener.focus({ preventScroll: true });
+      }
     },
 
     openWeatherGuide() {
@@ -832,16 +873,17 @@
       document.getElementById('lightboxPrev').addEventListener('click', () => this.stepLightbox(-1));
       document.getElementById('lightboxNext').addEventListener('click', () => this.stepLightbox(1));
 
-      // Teclado (Esc y flechas en lightbox)
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
+      // Teclado (capture phase para cerrar todos los modales con Escape sin interferencia)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Esc') {
           this.closeAllModals();
           this.closeMobileDrawer();
+          return;
         }
         const lbOpen = document.getElementById('lightboxModal').classList.contains('is-open');
         if (lbOpen && e.key === 'ArrowLeft') this.stepLightbox(-1);
         if (lbOpen && e.key === 'ArrowRight') this.stepLightbox(1);
-      });
+      }, true);
 
       // Mobile drawer
       document.getElementById('openMobileMenu').addEventListener('click', () => this.openMobileDrawer());
@@ -871,11 +913,35 @@
     setupHeaderScroll() {
       const header = document.getElementById('siteHeader');
       const fab = document.getElementById('conciergeFab');
+      const updateFabAvoidance = () => {
+        if (!fab) return;
+        const show = window.scrollY > 420;
+        fab.classList.toggle('is-visible', show);
+        if (!show) {
+          fab.classList.remove('is-avoiding');
+          return;
+        }
+        const fr = fab.getBoundingClientRect();
+        const pad = 10;
+        const targets = document.querySelectorAll('.exp-toggle-btn, .footer-links a, .footer-legal button, .exp-proceed-bar.is-visible');
+        let collides = false;
+        for (const el of targets) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          const overlap = !(fr.right + pad < r.left || fr.left - pad > r.right || fr.bottom + pad < r.top || fr.top - pad > r.bottom);
+          if (overlap) {
+            collides = true;
+            break;
+          }
+        }
+        fab.classList.toggle('is-avoiding', collides);
+      };
       const onScroll = () => {
         header.classList.toggle('is-scrolled', window.scrollY > 56);
-        if (fab) fab.classList.toggle('is-visible', window.scrollY > 420);
+        updateFabAvoidance();
       };
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateFabAvoidance, { passive: true });
       onScroll();
     },
 

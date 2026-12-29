@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#18211B">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ALISO — Refugio de Bosque &amp; Hotel Boutique">
-  <meta property="og:description" content="Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Solo catorce camas en toda la reserva.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta property="og:description" content="Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Capacidad máxima de once huéspedes en toda la reserva.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1694539748756-c211e49e07a0?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
     "priceRange": "$$$",
     "checkinTime": "15:00",
     "checkoutTime": "12:00",
-    "telephone": "+57 314 555 0194",
+    "telephone": "+57 300 000 0194",
     "email": "estadias@refugioaliso.com",
     "geo": {
       "@type": "GeoCoordinates",
@@ -86,8 +86,8 @@
         <div class="util-group">
           <label for="currencySelect" class="sr-only">Moneda</label>
           <select id="currencySelect" class="util-select" aria-label="Moneda">
+            <option value="COP" selected>COP</option>
             <option value="USD">USD</option>
-            <option value="COP">COP</option>
             <option value="EUR">EUR</option>
           </select>
 
@@ -131,8 +131,8 @@
     <div>
       <div class="mobile-drawer-utils">
         <select id="currencySelectMobile" class="util-select" aria-label="Moneda">
+          <option value="COP" selected>COP</option>
           <option value="USD">USD</option>
-          <option value="COP">COP</option>
           <option value="EUR">EUR</option>
         </select>
         <div class="lang-toggle" role="group" aria-label="Idioma">
@@ -152,7 +152,7 @@
     <!-- 1. HERO FULL-BLEED -->
     <section class="hero">
       <div class="hero-media">
-        <img id="heroBgImage" src="https://images.unsplash.com/photo-1631951856040-343735164e5b?auto=format&fit=crop&w=1800&q=82" alt="Cabaña de madera rodeada por bosque de montaña entre la niebla matutina" loading="eager" fetchpriority="high">
+        <img id="heroBgImage" src="https://images.unsplash.com/photo-1694539748756-c211e49e07a0?auto=format&amp;fit=crop&amp;w=1800&amp;h=1100&amp;q=82" alt="Cabaña de madera rodeada por bosque de montaña entre la niebla matutina" loading="eager" fetchpriority="high">
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -160,20 +160,19 @@
         <p class="hero-eyebrow" data-i18n="heroEyebrow">Vereda Piedra Alta · 2.420 m s.n.m. · 28 hectáreas</p>
         <h1 class="hero-title">
           <span data-i18n="heroTitleLine1">Cuatro refugios</span><br>
-          <span data-i18n="heroTitleLine2">entre la niebla</span><br>
-          <em data-i18n="heroTitleEm">y el silencio.</em>
+          <span data-i18n="heroTitleLine2">en el bosque de niebla.</span>
         </h1>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Solo catorce camas en toda la reserva.</p>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Hospitalidad de baja densidad en madera curada, fuego de leña y cocina de huerta. Capacidad máxima de once huéspedes en toda la reserva.</p>
 
         <!-- Barra rápida de disponibilidad -->
         <form class="quick-book" id="quickBookForm" novalidate>
           <div class="qb-field">
-            <label for="qbCheckIn" data-i18n="qbCheckIn">Llegada</label>
-            <input type="date" id="qbCheckIn" required>
+            <label for="qbCheckInBtn" data-i18n="qbCheckIn">Llegada</label>
+            <button type="button" id="qbCheckInBtn" class="qb-date-btn" aria-haspopup="dialog">—</button>
           </div>
           <div class="qb-field">
-            <label for="qbCheckOut" data-i18n="qbCheckOut">Salida</label>
-            <input type="date" id="qbCheckOut" required>
+            <label for="qbCheckOutBtn" data-i18n="qbCheckOut">Salida</label>
+            <button type="button" id="qbCheckOutBtn" class="qb-date-btn" aria-haspopup="dialog">—</button>
           </div>
           <div class="qb-field">
             <label for="qbGuests" data-i18n="qbGuests">Huéspedes</label>
@@ -227,11 +226,11 @@
 
           <div class="philosophy-visual reveal">
             <figure class="phil-main-fig">
-              <img src="https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&fit=crop&w=1200&q=80" alt="Bosque de pinos altoandino envuelto en niebla matinal" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1502252430442-aac78f397426?auto=format&amp;fit=crop&amp;w=1000&amp;h=1250&amp;q=80" alt="Bosque de pinos altoandino envuelto en niebla matinal" loading="lazy">
               <figcaption data-i18n="philImgCaption">Ladera oriental · 07:10 AM</figcaption>
             </figure>
             <figure class="phil-float-fig">
-              <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=900&q=80" alt="Taza de café filtrado sobre mesa rústica de madera" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1504538352330-601f8d050f80?auto=format&amp;fit=crop&amp;w=900&amp;h=675&amp;q=80" alt="Café filtrado de origen servido sobre mesa de madera" loading="lazy">
               <figcaption data-i18n="philFloatCaption">Tueste medio de altura en casa</figcaption>
             </figure>
           </div>
@@ -251,7 +250,7 @@
             <div class="metric-lbl" data-i18n="metric3Lbl">Altitud sobre el nivel del mar</div>
           </div>
           <div class="metric-item">
-            <div class="metric-val tabular" data-i18n="metric4Val">94%</div>
+            <div class="metric-val tabular" data-i18n="metric4Val">Km 0</div>
             <div class="metric-lbl" data-i18n="metric4Lbl">Insumos de fincas vecinas</div>
           </div>
         </div>
@@ -333,17 +332,18 @@
                 <path d="M-20 465 C 125 430, 215 415, 305 385 C 390 358, 435 430, 540 422 C 635 415, 745 455, 900 440" fill="none" stroke="#6E8F8A" stroke-width="5" stroke-linecap="round" stroke-opacity="0.72"/>
                 <path d="M-20 465 C 125 430, 215 415, 305 385 C 390 358, 435 430, 540 422 C 635 415, 745 455, 900 440" fill="none" stroke="#F4EFE6" stroke-width="1" stroke-dasharray="6 10" stroke-opacity="0.55"/>
 
-                <!-- Senderos -->
-                <g fill="none" stroke="#6E6250" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round">
-                  <path d="M85 268 Q 250 262 420 270"/>
-                  <path d="M420 270 Q 320 218 245 190"/>
-                  <path d="M420 270 Q 495 225 560 195"/>
-                  <path d="M560 195 Q 625 168 690 150"/>
-                  <path d="M420 270 Q 465 282 505 295"/>
-                  <path d="M505 295 Q 550 328 585 355"/>
-                  <path d="M420 270 Q 360 325 310 375"/>
-                  <path d="M505 295 Q 615 298 725 310"/>
-                  <path d="M725 310 Q 725 225 690 150"/>
+                <!-- Senderos (trazados limpios hacia los 9 puntos sin cruzar etiquetas) -->
+                <g fill="none" stroke="#6E6250" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round">
+                  <path d="M90 278 Q 245 274 420 262"/>
+                  <path d="M420 262 Q 305 225 205 165"/>
+                  <path d="M420 262 Q 395 198 365 138"/>
+                  <path d="M420 262 Q 490 218 545 170"/>
+                  <path d="M545 170 Q 628 158 710 138"/>
+                  <path d="M420 262 L 525 300"/>
+                  <path d="M525 300 Q 595 302 615 372"/>
+                  <path d="M420 262 Q 320 275 295 368"/>
+                  <path d="M525 300 Q 638 286 745 295"/>
+                  <path d="M745 295 Q 752 215 710 138"/>
                 </g>
 
                 <!-- Etiquetas geográficas discretas -->
@@ -441,7 +441,7 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="galLabel">07 · Archivo Visual</span>
-          <h2 data-i18n="galTitle">Luz natural, madera y silencio.</h2>
+          <h2 data-i18n="galTitle">Luz de mañana, madera curada y montaña.</h2>
         </div>
 
         <div class="filter-bar">
@@ -464,7 +464,7 @@
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="giftLabel">08 · Bonos de Regalo</span>
           <h2 data-i18n="giftTitle">Regala una pausa sin fechas fijas.</h2>
-          <p data-i18n="giftSubtitle">Un bono editable en papel algodón digital o impreso en sobre sellado, válido durante doce meses en cualquiera de nuestros refugios.</p>
+          <p data-i18n="giftSubtitle">Tarjeta digital lista para imprimir o enviar por WhatsApp, o impresa en sobre sellado. Válida durante doce meses en cualquiera de nuestros refugios.</p>
         </div>
 
         <div class="gift-layout reveal">
@@ -472,15 +472,15 @@
             <div class="gift-packages" id="giftPackages">
               <button type="button" class="gift-pkg-btn is-active" data-gift-usd="295">
                 <strong data-i18n="giftPkg1">Escapada 1 Noche</strong>
-                <span data-price-usd="295">$295 USD</span>
+                <span data-price-usd="295">$1.224.250 COP</span>
               </button>
               <button type="button" class="gift-pkg-btn" data-gift-usd="560">
                 <strong data-i18n="giftPkg2">Refugio 2 Noches</strong>
-                <span data-price-usd="560">$560 USD</span>
+                <span data-price-usd="560">$2.324.000 COP</span>
               </button>
               <button type="button" class="gift-pkg-btn" data-gift-usd="185">
                 <strong data-i18n="giftPkg3">Ritual Spa &amp; Cena</strong>
-                <span data-price-usd="185">$185 USD</span>
+                <span data-price-usd="185">$767.750 COP</span>
               </button>
               <button type="button" class="gift-pkg-btn" data-gift-usd="custom">
                 <strong data-i18n="giftPkg4">Monto Libre</strong>
@@ -496,7 +496,7 @@
             <div class="form-grid-2">
               <div class="field">
                 <label for="giftFor" data-i18n="giftForLabel">Para</label>
-                <input type="text" id="giftFor" maxlength="48" data-i18n-placeholder="giftForPlaceholder" placeholder="Ej. Valentina y Martín">
+                <input type="text" id="giftFor" maxlength="48" data-i18n-placeholder="giftForPlaceholder" placeholder="Ej. Paula y Nicolás">
               </div>
               <div class="field">
                 <label for="giftFrom" data-i18n="giftFromLabel">De parte de</label>
@@ -526,16 +526,16 @@
               </div>
 
               <div class="voucher-middle">
-                <div class="voucher-recipient" id="voucherRecipient">Valentina &amp; Martín</div>
+                <div class="voucher-recipient" id="voucherRecipient">Paula y Nicolás</div>
                 <p class="voucher-note" id="voucherNoteText">Que el bosque les regale un fin de semana despacio.</p>
               </div>
 
               <div class="voucher-bottom">
                 <div class="voucher-amount">
-                  <strong id="voucherAmount">$295 USD</strong>
-                  <small data-i18n="giftValid">Válido por 12 meses · sin restricción de temporada</small>
+                  <strong id="voucherAmount">$1.224.250 COP</strong>
+                  <small data-i18n="giftValid">Válido por 12 meses · sin&nbsp;restricción&nbsp;de&nbsp;temporada</small>
                 </div>
-                <div class="voucher-from" id="voucherFromText">De: Tu familia</div>
+                <div class="voucher-from" id="voucherFromText">De:&nbsp;Tu&nbsp;familia</div>
               </div>
             </div>
           </div>
@@ -548,7 +548,7 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="revLabel">09 · Voces de Huéspedes</span>
-          <h2 data-i18n="revTitle">Lo que se recuerda al volver.</h2>
+          <h2 data-i18n="revTitle">Notas de quienes ya vinieron.</h2>
         </div>
 
         <div class="reviews-grid reveal" id="reviewsGrid"></div>
@@ -557,7 +557,7 @@
           <div>
             <span class="eyebrow" style="margin-bottom:0.55rem;" data-i18n="sustEyebrow">Compromiso real</span>
             <h3 data-i18n="sustTitle">Un árbol nativo por cada estadía.</h3>
-            <p data-i18n="sustBody">El 82% de nuestra energía diurna proviene del sol, las aguas grises atraviesan humedales de juncos y cada huésped aporta directamente a la reforestación del corredor de la vereda.</p>
+            <p data-i18n="sustBody">Energía solar en zonas comunes, humedales de juncos para aguas grises y reforestación nativa en el corredor de la vereda.</p>
           </div>
           <button type="button" class="btn btn--outline-light" data-open-legal="sustainability" data-i18n="sustBtn">Leer carta de sostenibilidad</button>
         </div>
@@ -610,7 +610,7 @@
               <span class="brand-sub" id="brandSubFooter">Refugio de Bosque</span>
             </span>
           </a>
-          <p data-i18n="footerTagline">Hospitalidad de baja densidad en la reserva de niebla. Cuatro refugios, mesa de huerta y silencio.</p>
+          <p data-i18n="footerTagline">Cuatro refugios independientes, cocina de huerta y fogata de altura en la reserva de niebla.</p>
         </div>
 
         <div>
@@ -620,6 +620,7 @@
             <li><a href="#mapa" data-i18n="navMap">La Finca</a></li>
             <li><a href="#experiencias" data-i18n="navExperiences">Experiencias</a></li>
             <li><a href="#mesa" data-i18n="navTable">La Mesa</a></li>
+            <li><a href="#galeria" data-i18n="navGallery">Galería</a></li>
             <li><a href="#bonos" data-i18n="navGifts">Bonos</a></li>
           </ul>
         </div>
@@ -628,9 +629,9 @@
           <h4 data-i18n="footerContactTitle">Contacto directo</h4>
           <ul class="footer-links">
             <li><a id="footerEmail" href="mailto:estadias@refugioaliso.com">estadias@refugioaliso.com</a></li>
-            <li><a id="footerPhone" href="tel:+573145550194">+57 314 555 0194</a></li>
+            <li><a id="footerPhone" href="tel:+573000000194">+57 300 000 0194 (Demo)</a></li>
             <li id="footerAddress">Vereda Piedra Alta, Km 6.4</li>
-            <li id="footerIg">@refugioaliso</li>
+            <li><a id="footerIg" href="https://instagram.com/refugioaliso" target="_blank" rel="noopener noreferrer">@refugioaliso</a></li>
           </ul>
         </div>
 
@@ -647,7 +648,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span id="footerCopyright">© 2026 ALISO Hospedaje Rural S.A.S.</span>
+        <span id="footerCopyright">© 2026 ALISO · Demo de portafolio diseñada por CreativStudio</span>
         <div class="footer-legal">
           <button type="button" data-open-legal="cancellation" data-i18n="footerLegalCancel">Política de cancelación</button>
           <button type="button" data-open-legal="privacy" data-i18n="footerLegalPrivacy">Privacidad y uso demo</button>
@@ -661,13 +662,13 @@
   <div class="mobile-book-bar">
     <div>
       <small data-i18n="mobileFrom">Desde</small>
-      <strong id="mobileMinPrice">$265 USD</strong>
+      <strong id="mobileMinPrice">$1.099.750 COP</strong>
     </div>
     <button type="button" class="btn btn--clay btn--sm" data-open-booking data-i18n="mobileBookCta">Reservar estadía</button>
   </div>
 
   <!-- FAB Concierge Desktop -->
-  <a class="concierge-fab" id="conciergeFab" href="https://wa.me/573145550194" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Concierge por WhatsApp">
+  <a class="concierge-fab" id="conciergeFab" href="https://wa.me/573000000194" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Concierge por WhatsApp">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
     </svg>
@@ -840,7 +841,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="">
+      <img id="lightboxImg" alt="" hidden>
       <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente foto">

@@ -199,7 +199,6 @@
 .cal-title {
   font-family: var(--font-serif);
   font-size: 1.32rem;
-  text-transform: capitalize;
 }
 
 .cal-nav {
@@ -429,6 +428,13 @@
 .summary-deposit strong {
   font-family: var(--font-mono);
   color: var(--accent-clay);
+}
+
+.summary-tax-note {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
 }
 
 .promo-box {
